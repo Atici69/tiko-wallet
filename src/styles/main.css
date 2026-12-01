@@ -90,3 +90,61 @@
 .notification-dismiss{font-size:16px;padding:0 3px}
 .notification-empty{margin:16px 0 4px;text-align:center;color:#9eacc0;font-size:11px}
 @media(max-width:700px){.notification-panel{right:-40px;top:39px;width:min(350px,calc(100vw - 24px));padding:13px}.top-actions{position:relative}}
+
+
+/* Tiko Wallet visual direction v2 — Trust-Wallet-inspired layout language, original brand palette */
+:root{
+  --bg:#050d20;--panel:#0b1730;--panel2:#102143;--line:#1d3762;
+  --text:#f5f8ff;--muted:#91a6c8;--mint:#1685ff;--mint-dark:#102c59;
+  --purple:#7447ff;--blue:#00b8ff;--orange:#ff941f;
+}
+body{background:radial-gradient(ellipse at 78% -12%,#123b83 0,transparent 34%),var(--bg)}
+.sidebar{background:linear-gradient(180deg,#07132d,#08142a);border-color:#1a3158}
+.brand-mark,.mobile-brand .brand-mark{background:linear-gradient(145deg,#ffb13b,#ff7418);color:#07152e;box-shadow:0 5px 18px #ff8b2638}
+.brand-light{color:#ff9a32}
+.demo-label{border-color:#244d87;color:#8fc8ff;background:#0b2144}
+.pulse,.secure-pill i{background:#16a0ff;box-shadow:0 0 0 4px #153b69}
+.nav-item:hover{background:#10264b}
+.nav-item.active{background:linear-gradient(100deg,#075de0,#1744a4);color:#fff;box-shadow:0 8px 22px #075de033}
+.topbar{border-color:#1a3158}
+.secure-pill,.demo-chip{border-color:#28528a;color:#9bcaff;background:#0b1e3d}
+.demo-banner{background:#0b1c39;border-color:#244a80;color:#b6d2f5}
+.demo-banner strong,.eyebrow{color:#62b5ff}
+.primary-button{background:linear-gradient(110deg,#087cff,#3158ff);color:white;box-shadow:0 8px 20px #075de033}
+.primary-button:hover{background:linear-gradient(110deg,#2994ff,#526fff)}
+.text-button{color:#62b5ff}
+.balance-card,.mini-stat,.asset-list,.activity-card,.form-card,.settings-card,
+.detail-overview,.detail-chart-card,.detail-stats article,.distribution-card,.profile-card{
+ background:linear-gradient(145deg,#0e1d3a,#09152c);border-color:#1c3763;
+ box-shadow:0 12px 34px #02081755
+}
+.total-balance{color:#fff}
+.change-up,.detail-overview small{color:#20d5a0}
+.balance-chart svg path[fill^="url"]{opacity:.9}
+.balance-chart svg path[stroke]{stroke:#1685ff}
+.stat-icon.purple{background:#28215b;color:#b9aaff}
+.stat-icon.blue{background:#103a68;color:#8fd4ff}
+.coin-btc{box-shadow:0 0 0 4px #ff941f1a}
+.detail-button{border-color:#28528a;background:#10264a;color:#9bcaff}
+.detail-button:hover{background:#173a70}
+.period-button{background:#0b1c39;border-color:#24416d;color:#a9bbd8}
+.period-button.active{background:linear-gradient(110deg,#075de0,#5738d6);border-color:#347fff;color:#fff}
+.detail-chart-card .detail-chart path[stroke]{stroke:#1685ff}
+.detail-chart-card .detail-chart path[fill^="url"]{opacity:.9}
+.notification-panel{background:#0d1c37;border-color:#284675}
+.notification-head,.notification-item{border-color:#20395f}
+.notification-symbol.mint{background:#103a68;color:#8fd4ff}
+.notification-symbol.violet{background:#30245f;color:#c4b7ff}
+.notification-symbol.amber{background:#50351c;color:#ffc27b}
+.profile-card-avatar{background:linear-gradient(145deg,#174c91,#30256b);color:#d8e9ff}
+.settings-card .setting-value.good{color:#27d8a0}
+.footer{color:#7289ad}
+@media(max-width:700px){
+ .sidebar{background:#07132d;border-color:#1c3763}
+ .nav-item.active{background:#123c78;box-shadow:none}
+ .mobile-brand{color:#fff}
+ .top-actions .secure-pill{display:none}
+ .balance-card,.mini-stat,.asset-list,.activity-card{border-radius:15px}
+ .balance-card{background:radial-gradient(ellipse at 90% 0%,#163d78 0,transparent 52%),linear-gradient(145deg,#102143,#09152c)}
+ .distribution-card{background:linear-gradient(145deg,#0e1d3a,#09152c)}
+}
