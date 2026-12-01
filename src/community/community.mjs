@@ -1,4 +1,4 @@
-import { safeReadJSON, safeWriteJSON } from "../shared/safe-storage.mjs";
+import { safeReadJSON, safeWriteJSON, getBrowserStorage } from "../shared/safe-storage.mjs";
 const STORAGE_KEY="tikoCommunityLocalV1";
 export const SEED_PROJECTS=[
  {id:"open-learn",name:"Open Learn",category:"education",categoryLabel:"Eğitim",owner:"Tiko Lab",description:"Birlikte öğrenmek, kaynak paylaşmak ve küçük eğitim toplulukları oluşturmak için açık bir fikir.",members:128,rating:4.6,ratings:24,initial:"O"},
@@ -10,8 +10,8 @@ export function validComment(value){const s=String(value??"").trim();return s.le
 export function validRating(value){return Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=5;}
 export function averageRating(values,fallback=0){const valid=values.filter(validRating).map(Number);return valid.length?Math.round(valid.reduce((a,b)=>a+b,0)/valid.length*10)/10:fallback;}
 export function calculateProjectRating(baseAverage,baseCount,ownRatings){const base=Number(baseAverage),count=Number(baseCount),own=ownRatings.filter(validRating).map(Number);if(!Number.isFinite(base)||!Number.isFinite(count)||count<0)return averageRating(own,0);if(!own.length)return Math.round(base*10)/10;return Math.round(((base*count)+own.reduce((a,b)=>a+b,0))/(count+own.length)*10)/10;}
-function loadState(){return safeReadJSON(localStorage,STORAGE_KEY,{name:"",memberships:[],comments:[],ratings:{},reports:[],hidden:[]},v=>v&&typeof v==="object"&&!Array.isArray(v));}
-function saveState(s){return safeWriteJSON(localStorage,STORAGE_KEY,s);}
+function loadState(){return safeReadJSON(getBrowserStorage(),STORAGE_KEY,{name:"",memberships:[],comments:[],ratings:{},reports:[],hidden:[]},v=>v&&typeof v==="object"&&!Array.isArray(v));}
+function saveState(s){return safeWriteJSON(getBrowserStorage(),STORAGE_KEY,s);}
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
 let state;
