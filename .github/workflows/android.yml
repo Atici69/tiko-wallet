@@ -46,6 +46,7 @@ jobs:
 
       - name: Bundle web app into APK assets
         run: |
+          set -e
           mkdir -p android/app/src/main/assets/www
           cp index.html wallet.html android/app/src/main/assets/www/
           cp -r src android/app/src/main/assets/www/src
@@ -54,6 +55,21 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Verify site files are inside the APK
+        run: |
+          set -e
+          APK=android/app/build/outputs/apk/debug/app-debug.apk
+          unzip -l "$APK" | awk '{print $4}' | grep -E '^assets/www/' > /tmp/apk-assets.txt || true
+          echo "APK icindeki site dosyalari:"
+          grep -E '\.(html|css|js)$' /tmp/apk-assets.txt
+          for f in index.html wallet.html src/styles/main.css src/app/ui.js src/app/wallet-ui.js src/wallet/wallet-core.js src/wallet/vault.js src/wallet/wordlist.js; do
+            if ! grep -qx "assets/www/$f" /tmp/apk-assets.txt; then
+              echo "EKSIK DOSYA: assets/www/$f"
+              exit 1
+            fi
+          done
+          echo "Tum site dosyalari APK icinde."
 
       - name: Collect APK
         run: |
@@ -73,4 +89,4 @@ jobs:
         run: |
           TAG="android-latest"
           gh release delete "$TAG" --yes --cleanup-tag || true
-          gh release create "$TAG" dist/tiko-wallet.apk --title "Tiko Wallet Android (son APK)" --notes "Site dosyalarini icinde tasiyan surum. Kurmak icin APK'yi indir, telefon 'bilinmeyen kaynaklara izin ver' derse onayla." --latest
+          gh release create "$TAG" dist/tiko-wallet.apk --title "Tiko Wallet Android (son APK)" --notes "Site dosyalarini icinde tasiyan surum: internet olmadan acilir. Kurmak icin APK'yi indir; telefon 'bilinmeyen kaynaklara izin ver' derse onayla." --latest
