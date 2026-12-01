@@ -1,5 +1,5 @@
-const CACHE_NAME = "tiko-wallet-public-shell-v4";
-const STATIC_ASSETS = ["./", "./index.html", "./tiko-fan.html", "./src/styles/main.css", "./src/app/app.js", "./manifest.webmanifest", "./solana-devnet.html", "./src/devnet/solana-devnet.mjs", "./src/devnet/solana-devnet-ui.mjs", "./src/tiko-fan/studio.mjs"];
+const CACHE_NAME = "tiko-wallet-public-shell-v5";
+const STATIC_ASSETS = ["./", "./index.html", "./tiko-fan.html", "./community.html", "./src/styles/main.css", "./src/app/app.js", "./manifest.webmanifest", "./solana-devnet.html", "./src/devnet/solana-devnet.mjs", "./src/devnet/solana-devnet-ui.mjs", "./src/tiko-fan/studio.mjs", "./src/community/community.mjs"];
 const STATIC_PATHS = new Set(STATIC_ASSETS.map(path => new URL(path, self.location.href).pathname));
 
 self.addEventListener("install", event => {
