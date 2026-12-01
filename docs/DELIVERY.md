@@ -1,25 +1,44 @@
 # Tiko Wallet — Teslimat ve çalıştırma notları
 
-Bu dal, Tiko Wallet arayüz prototipini, Tiko Fan alanını ve salt okunur Solana Devnet gezginini içerir.
+Bu dal; cüzdan arayüz demosunu, Tiko Fan yerel proje planlayıcısını, Community yerel etkileşim prototipini ve salt okunur Solana Devnet gezginini içerir.
 
 ## Ekranlar
-- `index.html`: Cüzdan ana sayfası (masaüstü + mobil)
-- `tiko-fan.html`: Yerel token proje planlayıcısı, arz/dağılım doğrulaması, önizleme ve JSON taslak dışa aktarımı\n- `src/tiko-fan/studio.mjs`: Tarayıcı tarafında çalışan yerel stüdyo modülü\n\nTiko Fan stüdyosu gerçek token basmaz ve zincire işlem göndermez.
-- `admin.html`: Yalnızca yerel kullanım için yönetim paneli tasarım prototipi\n- `solana-devnet.html`: Solana Devnet üzerinde açık adres bakiyesi ve son imzaları salt okunur sorgulayan sayfa
 
-## Yerel önizleme
-`index.html`, `tiko-fan.html` ve `admin.html` dosyalarını modern bir tarayıcıda açın. PWA kurulum/çevrimdışı kabuk özellikleri HTTPS veya localhost gerektirir.
+- `index.html`: Mobil ve masaüstü demo ana sayfası.
+- `tiko-fan.html`: Tarayıcıda yerel proje planlayıcısı; taslak kaydı ve JSON dışa aktarımı.
+- `community.html`: Yerel profil, örnek projeler, yorum, puanlama ve demo moderasyon kuyruğu.
+- `solana-devnet.html`: Herkese açık Solana Devnet adresi için salt okunur bakiye ve imza sorgusu.
+- `admin.html`: Yalnızca yönetim paneli tasarım demosu; gerçek erişim denetimi yoktur.
+
+## Yerel çalıştırma
+
+Node.js 20+ kurulu ortamda:
+
+1. Depoyu indirin.
+2. Proje klasöründe `npm test` çalıştırın.
+3. Statik sayfaları localhost üzerinden sunun veya geliştirme ortamında açın.
+4. Ana ekran için `index.html`, diğer demolar için ilgili HTML dosyasını açın.
+
+PWA service worker ve ana ekrana ekleme davranışı HTTPS veya localhost gerektirir.
+
+## Dağıtım sınırları
+
+Bu kaynak deposu tek başına üretim cüzdanı değildir. Demo statik web önizlemesi olarak değerlendirilebilir. **`admin.html` herkese açık canlı web köküne yüklenmemelidir.** Noindex/no-store meta yönergeleri erişim kontrolü değildir; dosyanın URL'sini bilen herkes statik dosyayı açabilir. Admin paneli ancak sunucu taraflı kimlik doğrulama ve rol/yetki denetimi eklendikten sonra dağıtılabilir.
+
+Community yorumları, puanları ve profilleri yalnızca tarayıcı localStorage alanında tutulur. Kullanıcı hesabı, merkezi veri tabanı veya gerçek moderatör yetkisi bulunmaz. Tiko Fan taslakları da yereldir.
 
 ## Android / APK durumu
-Bu kaynak paketi şu anda bir Android APK değildir. PWA manifesti ve service worker içerir; destekleyen Android tarayıcılarında ana ekrana eklenebilir. İmzalı APK için Android/Capacitor projesi, Android SDK ve Gradle derlemesi, uygulama kimliği, güvenli imzalama anahtarı ve gerçek cihaz testleri gerekir. Bu depoda derlenmiş veya imzalanmış APK bulunmaz; APK tamamlandı olarak değerlendirilmemelidir.
 
-## Güvenlik durumu — kritik
-- `admin.html` kimlik doğrulama, sunucu oturumu, MFA veya rol/yetki denetimi uygulamaz. İnternete açık sunucuya yüklemeyin.
-- Ana portföy ekranı hâlâ kurgusaldır. Solana Devnet sayfası yalnızca herkese açık test ağı adreslerini okur; cüzdan oluşturmaz, anahtar saklamaz, imzalama veya transfer yapmaz. Gerçek fon kullanımı yoktur.
-- Service worker yalnızca açıkça listelenmiş genel statik dosyaları önbelleğe alır; admin sayfası ve API/diğer istekler önbelleğe alınmaz.
-- Özel anahtar, seed phrase, kurtarma kelimesi veya parola bu prototipe girilmemelidir.
+Bu depo derlenmiş veya imzalanmış Android APK içermez. PWA, APK değildir. APK için ayrı Android/Capacitor projesi, Android SDK/Gradle derlemesi, uygulama kimliği, güvenli imzalama süreci ve fiziksel cihaz testleri gerekir.
 
-Ayrıntılar: `docs/SECURITY_AUDIT.md`.
+## Güvenlik ve üretim engelleri
+
+- Admin için sunucu taraflı oturum, MFA, RBAC, CSRF koruması, güvenli çerezler, oran sınırlama ve denetim izi.
+- API/veri katmanı için erişim kontrolleri, doğrulama, çıktı kodlama, sır yönetimi, yedekleme ve güvenli loglama.
+- Gizlilik, KVKK, veri saklama/silme, olay müdahale ve operasyon prosedürleri.
+- Bağımsız güvenlik değerlendirmesi ve gerçek cihaz/tarayıcı testleri.
+- Bu demo gerçek cüzdan oluşturmaz, anahtar saklamaz, işlem imzalamaz veya varlık transfer etmez. Gerçek fon kullanımı için uygun değildir.
 
 ## Test
-Node.js 20+ ile `npm test`.
+
+Node.js 20+ ile `npm test`. Testler otomatik kaynak/UI kontrolleridir; penetrasyon testi, bağımsız denetim veya gerçek cihaz testi yerine geçmez.
