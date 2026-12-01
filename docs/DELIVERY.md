@@ -4,7 +4,7 @@ Bu dal, Tiko Wallet arayüz prototipini, Tiko Fan alanını ve salt okunur Solan
 
 ## Ekranlar
 - `index.html`: Cüzdan ana sayfası (masaüstü + mobil)
-- `tiko-fan.html`: Token proje ve kampanya vitrini
+- `tiko-fan.html`: Yerel token proje planlayıcısı, arz/dağılım doğrulaması, önizleme ve JSON taslak dışa aktarımı\n- `src/tiko-fan/studio.mjs`: Tarayıcı tarafında çalışan yerel stüdyo modülü\n\nTiko Fan stüdyosu gerçek token basmaz ve zincire işlem göndermez.
 - `admin.html`: Yalnızca yerel kullanım için yönetim paneli tasarım prototipi\n- `solana-devnet.html`: Solana Devnet üzerinde açık adres bakiyesi ve son imzaları salt okunur sorgulayan sayfa
 
 ## Yerel önizleme
