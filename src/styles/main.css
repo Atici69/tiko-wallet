@@ -1079,43 +1079,59 @@ textarea { resize: vertical; }
 
 /* ---------- Duyarlı ---------- */
 @media (max-width: 1000px) {
-  .app-shell { grid-template-columns: 1fr; }
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .sidebar {
     position: static;
     height: auto;
     flex-direction: column;
     gap: 0.6rem;
+    min-width: 0;
     border-right: 0;
     border-bottom: 1px solid var(--line-soft);
     padding: 1rem;
   }
+
   .sidebar-bottom { display: none; }
+
   .nav-list {
     flex-direction: row;
     overflow-x: auto;
+    max-width: 100%;
     gap: 0.35rem;
     padding-bottom: 0.2rem;
     scrollbar-width: thin;
   }
+
   .nav-item { white-space: nowrap; }
   .topbar .mobile-brand { display: none; }
-  .studio-layout { grid-template-columns: 1fr; }
+  .studio-layout { grid-template-columns: minmax(0, 1fr); }
   .studio-preview { position: static; }
 }
 
 @media (max-width: 720px) {
-  .balance-grid { grid-template-columns: 1fr 1fr; }
+  .balance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .balance-card { grid-column: span 2; }
   .mini-stat:last-child { grid-column: span 2; }
-  .asset-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0.5rem; }
+
+  .asset-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.5rem;
+  }
+
   .asset-amount { text-align: right; }
   .asset-value { text-align: right; }
   .detail-button { grid-column: span 2; justify-self: end; }
-  .distribution-card { grid-template-columns: 1fr; justify-items: center; }
+
+  .distribution-card { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .distribution-legend { width: 100%; }
-  .detail-stats, .community-stats { grid-template-columns: 1fr; }
+  .detail-stats, .community-stats { grid-template-columns: minmax(0, 1fr); }
+
   .secure-pill { display: none; }
   .breadcrumb { font-size: 0.8rem; }
-  .swap-inline { grid-template-columns: 1fr; }
+  .swap-inline { grid-template-columns: minmax(0, 1fr); }
   .topbar { flex-wrap: wrap; }
+  .campaign-grid, .token-grid { grid-template-columns: minmax(0, 1fr); }
 }
