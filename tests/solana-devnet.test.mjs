@@ -44,3 +44,19 @@ test("source contains no private-key, seed phrase, signing, or transaction broad
   const source = fs.readFileSync(new URL("../src/devnet/solana-devnet.mjs", import.meta.url), "utf8");
   assert.doesNotMatch(source, /sendTransaction|signTransaction|Keypair\.generate|fromSecretKey|seedPhrase|privateKey/i);
 });
+
+test("Devnet page clearly identifies testnet and requests only a public address", async () => {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../solana-devnet.html", import.meta.url), "utf8");
+  assert.match(html, /SOLANA DEVNET/);
+  assert.match(html, /salt okunur/i);
+  assert.match(html, /type="text"/);
+  assert.doesNotMatch(html, /type="password"|seed phrase|private key input/i);
+  assert.match(html, /Gerçek para kullanmaz/);
+});
+test("Devnet UI renders RPC data with textContent and has no signing action", async () => {
+  const fs = await import("node:fs");
+  const ui = fs.readFileSync(new URL("../src/devnet/solana-devnet-ui.mjs", import.meta.url), "utf8");
+  assert.match(ui, /\.textContent\s*=/);
+  assert.doesNotMatch(ui, /innerHTML|sendTransaction|signTransaction|Keypair\.generate/i);
+});
