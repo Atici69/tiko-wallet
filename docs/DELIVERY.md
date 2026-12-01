@@ -18,7 +18,7 @@ Bu kaynak deposu tek başına üretim cüzdanı değildir. Demo statik web öniz
 Community yorumları, puanları ve profilleri yalnızca tarayıcı localStorage alanında tutulur. Kullanıcı hesabı, merkezi veri tabanı veya gerçek moderatör yetkisi bulunmaz. Tiko Fan taslakları da yereldir.
 
 ## Android / APK durumu
-Bu depo derlenmiş veya imzalanmış Android APK içermez. PWA, APK değildir. APK için ayrı Android/Capacitor projesi, Android SDK/Gradle derlemesi, uygulama kimliği, güvenli imzalama süreci ve fiziksel cihaz testleri gerekir.
+Bu kaynak paketi şu anda bir Android APK değildir. Derlenmiş veya imzalanmış APK içermez; PWA, APK değildir. APK için ayrı Android/Capacitor projesi, Android SDK/Gradle derlemesi, uygulama kimliği, güvenli imzalama süreci ve fiziksel cihaz testleri gerekir.
 
 ## Güvenlik ve üretim engelleri
 - Admin için sunucu taraflı oturum, MFA, RBAC, CSRF koruması, güvenli çerezler, oran sınırlama ve denetim izi.
