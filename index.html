@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Tiko Wallet — eğitim amaçlı, simülasyon tabanlı dijital cüzdan arayüzü.">
+  <title>Tiko Wallet | Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Ana menü">
+      <a class="brand" href="#" aria-label="Tiko Wallet ana sayfa">
+        <span class="brand-mark">t</span><span>Tiko<span class="brand-light">Wallet</span></span>
+      </a>
+      <div class="demo-label"><span class="pulse"></span> DEMO MODU</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Genel Bakış</button>
+        <button class="nav-item" data-page="assets"><span class="nav-icon">◈</span> Varlıklar</button>
+        <button class="nav-item" data-page="activity"><span class="nav-icon">↕</span> Hareketler</button>
+        <button class="nav-item" data-page="receive"><span class="nav-icon">↓</span> Demo Alım</button>
+        <button class="nav-item" data-page="send"><span class="nav-icon">↑</span> Demo Gönderim</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Ayarlar</button>
+        <div class="sidebar-note">Bu arayüz eğitim ve tasarım gösterimi içindir. Gerçek varlık veya işlem içermez.</div>
+        <div class="profile"><div class="avatar">TK</div><div><strong>Demo Kullanıcı</strong><small>Yerel önizleme</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">t</span> Tiko Wallet</div>
+        <div class="breadcrumb">Cüzdan <span>/</span> <strong id="page-title">Genel Bakış</strong></div>
+        <div class="top-actions"><span class="secure-pill"><i></i> Sadece demo</span><button class="icon-button" aria-label="Bildirimler">♧</button><div class="avatar small">TK</div></div>
+      </header>
+
+      <div class="demo-banner"><strong>Örnek arayüz:</strong> Tüm bakiyeler ve hareketler kurgusaldır. Bu sürüm blokzincire bağlanmaz ve gerçek transfer yapmaz.</div>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><p class="eyebrow">PAZARTESİ · DEMO HESAP</p><h1>Tekrar hoş geldin.</h1><p class="muted">Örnek cüzdan görünümünü buradan inceleyebilirsin.</p></div><button class="primary-button" data-go="receive">＋ Demo varlık ekle</button></div>
+        <div class="balance-grid">
+          <article class="balance-card"><div class="balance-top"><span>Toplam demo portföy</span><span class="eye">◉</span></div><div class="total-balance" id="total-balance">₺ 248.590,40</div><div class="balance-change"><span class="change-up">↗ %2,4</span><span> · örnek değişim</span></div><div class="balance-chart"><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-label="Temsili portföy grafiği"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9cf0cf" stop-opacity=".35"/><stop offset="1" stop-color="#9cf0cf" stop-opacity="0"/></linearGradient></defs><path d="M0 76 C35 72 42 82 75 60 S120 67 150 50 S190 60 220 39 S270 52 300 32 S340 46 375 28 S420 44 450 20 S500 34 530 15 S570 27 600 8 L600 100 L0 100Z" fill="url(#area)"/><path d="M0 76 C35 72 42 82 75 60 S120 67 150 50 S190 60 220 39 S270 52 300 32 S340 46 375 28 S420 44 450 20 S500 34 530 15 S570 27 600 8" fill="none" stroke="#8be5c2" stroke-width="3" stroke-linecap="round"/></svg></div></article>
+          <article class="mini-stat"><div class="stat-icon purple">◈</div><span>Demo varlık sayısı</span><strong>5</strong><small>Örnek kayıt</small></article>
+          <article class="mini-stat"><div class="stat-icon blue">↕</div><span>Hareket sayısı</span><strong id="activity-count">4</strong><small>Simülasyon kaydı</small></article>
+        </div>
+        <div class="section-heading"><div><h2>Varlıkların</h2><p class="muted">Kurgusal örnek portföy dağılımı</p></div><button class="text-button" data-go="assets">Tümünü gör →</button></div>
+        <div class="asset-list" id="dashboard-assets"></div>
+        <div class="section-heading activity-heading"><div><h2>Son hareketler</h2><p class="muted">Gerçek işlem değildir</p></div><button class="text-button" data-go="activity">Tüm hareketler →</button></div>
+        <div class="activity-card" id="dashboard-activity"></div>
+      </section>
+
+      <section class="page" id="page-assets">
+        <div class="page-intro"><p class="eyebrow">PORTFÖY</p><h1>Varlıklar</h1><p class="muted">Tamamı örnek verilerden oluşan dijital varlık kartları.</p></div>
+        <div class="asset-list large" id="all-assets"></div>
+      </section>
+
+      <section class="page" id="page-activity">
+        <div class="page-intro"><p class="eyebrow">GEÇMİŞ</p><h1>Hareketler</h1><p class="muted">Bu kayıtlar yalnızca arayüzü göstermek için üretilmiştir.</p></div>
+        <div class="activity-card full" id="all-activity"></div>
+      </section>
+
+      <section class="page" id="page-receive">
+        <div class="page-intro"><p class="eyebrow">ETKİLEŞİM ÖRNEĞİ</p><h1>Demo varlık alımı</h1><p class="muted">Gerçek adres veya yatırma talimatı üretilmez.</p></div>
+        <div class="form-card"><div class="form-symbol">↓</div><h2>Örnek alım ekranı</h2><p class="muted">Bir varlık seçerek cüzdana ekleme akışının görsel simülasyonunu deneyebilirsin.</p><label for="receive-asset">Varlık</label><select id="receive-asset"></select><label for="receive-amount">Örnek miktar</label><input id="receive-amount" type="number" min="0.0001" step="any" placeholder="Örn. 0.05"><button class="primary-button wide" id="simulate-receive">Demo hareketi oluştur</button><p class="form-disclaimer">Bu işlem sadece bu sayfadaki geçici örnek görünümü günceller. Para yatırma veya transfer yapılmaz.</p><div id="receive-result" class="result-message" role="status"></div></div>
+      </section>
+
+      <section class="page" id="page-send">
+        <div class="page-intro"><p class="eyebrow">ETKİLEŞİM ÖRNEĞİ</p><h1>Demo gönderim</h1><p class="muted">Bu sayfa gerçek transfer veya adres işleme yapmaz.</p></div>
+        <div class="form-card"><div class="form-symbol send-symbol">↑</div><h2>Gönderim akışı önizlemesi</h2><p class="muted">Arayüz akışını görmek için örnek alanları doldurabilirsin. Herhangi bir alıcı adresi istenmez.</p><label for="send-asset">Varlık</label><select id="send-asset"></select><label for="send-amount">Örnek miktar</label><input id="send-amount" type="number" min="0.0001" step="any" placeholder="Örn. 0.01"><button class="primary-button wide" id="simulate-send">Önizlemeyi göster</button><p class="form-disclaimer">Bu demo sürümünde alıcı adresi, özel anahtar veya kurtarma kelimesi alınmaz; işlem imzalanmaz ya da ağa gönderilmez.</p><div id="send-result" class="result-message" role="status"></div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><p class="eyebrow">TERCİHLER</p><h1>Ayarlar</h1><p class="muted">Demo arayüz tercihleri ve proje bilgileri.</p></div>
+        <div class="settings-card"><div><strong>Görünüm</strong><p class="muted">Tiko Wallet koyu arayüz önizlemesi</p></div><span class="setting-value">Koyu tema</span></div>
+        <div class="settings-card"><div><strong>Hesap türü</strong><p class="muted">Gerçek hesap veya cüzdan oluşturulmaz</p></div><span class="setting-value">Demo</span></div>
+        <div class="settings-card"><div><strong>Güvenlik yaklaşımı</strong><p class="muted">Bu sürüm hiçbir gizli cüzdan verisi istemez.</p></div><span class="setting-value good">Gizli bilgi istemez</span></div>
+        <div class="settings-card"><div><strong>Proje sürümü</strong><p class="muted">İlk arayüz prototipi</p></div><span class="setting-value">0.1.0</span></div>
+      </section>
+      <footer class="footer">© 2026 Tiko Wallet <span>·</span> Eğitim amaçlı arayüz prototipi · Gerçek finansal hizmet değildir.</footer>
+    </main>
+  </div>
+  <script src="src/app/app.js"></script>
+</body>
+</html>
