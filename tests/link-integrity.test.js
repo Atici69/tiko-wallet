@@ -35,3 +35,14 @@ test("public preview packaging excludes the admin prototype and test sources", (
   assert.match(workflow, /zip -r tiko-wallet-source-preview\\.zip[\\s\\S]*"admin\\.html"/);
   assert.match(workflow, /unzip -l tiko-wallet-source-preview\\.zip[\\s\\S]*admin/);
 });
+
+test("Tiko Fan dashboard links target existing project-planning sections", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const fan = fs.readFileSync(path.join(root, "tiko-fan.html"), "utf8");
+  assert.match(home, /href="tiko-fan\\.html#studio"/);
+  assert.match(home, /href="tiko-fan\\.html#saved"/);
+  assert.match(fan, /id="studio"/);
+  assert.match(fan, /id="saved"/);
+  assert.match(home, /Proje Taslağı Oluştur/);
+  assert.doesNotMatch(home, /Tokenini üret\\. Satışa hazırla/);
+});
