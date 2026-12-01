@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b17">
+  <meta name="description" content="Tiko Wallet — varlıklar, piyasa, takas, topluluk ve token üretimi.">
+  <title>Tiko Wallet | Cüzdan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/app.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="app-top" id="app-top"></header>
+    <main class="view" id="view"></main>
+    <nav class="tabbar" id="tabbar" aria-label="Alt menü"></nav>
+  </div>
+
+  <div class="sheet-wrap" id="sheet-wrap" hidden>
+    <div class="sheet-backdrop" data-act="close-sheet"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="İşlem paneli"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="src/app/app.js"></script>
+</body>
+</html>
