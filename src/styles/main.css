@@ -148,3 +148,9 @@ body{background:radial-gradient(ellipse at 78% -12%,#123b83 0,transparent 34%),v
  .balance-card{background:radial-gradient(ellipse at 90% 0%,#163d78 0,transparent 52%),linear-gradient(145deg,#102143,#09152c)}
  .distribution-card{background:linear-gradient(145deg,#0e1d3a,#09152c)}
 }
+
+
+/* Tiko Fan homepage feature */
+.tiko-fan-promo{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden;margin:0 0 25px;padding:24px 28px;border:1px solid #40527b;border-radius:16px;background:radial-gradient(ellipse at 85% 20%,#51417c 0,transparent 36%),linear-gradient(110deg,#142c4d,#242344 75%,#392d3b)}
+.tiko-fan-promo>div:first-child{position:relative;z-index:1}.promo-kicker{font-size:9px;letter-spacing:1.8px;font-weight:700;color:#b9b0ff}.tiko-fan-promo h2{font:700 23px "Space Grotesk",sans-serif;margin:9px 0 6px;color:#fff}.tiko-fan-promo p{font-size:11px;color:#c0cbe0;margin:0;line-height:1.6}.promo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.promo-actions a{display:inline-block;text-decoration:none;border-radius:8px;padding:9px 13px;font-size:10px;font-weight:700;background:#8f8aff;color:#10172b}.promo-actions a+ a{background:#263958;border:1px solid #52658a;color:#e2e8ff}.promo-symbol{font-size:75px;color:#c2aaff;text-shadow:0 0 35px #a18cff;opacity:.9;padding:0 25px}
+@media(max-width:700px){.tiko-fan-promo{padding:19px;min-height:175px}.tiko-fan-promo h2{font-size:19px;max-width:290px}.tiko-fan-promo p{max-width:300px}.promo-symbol{position:absolute;right:-3px;top:14px;font-size:62px;opacity:.22}.promo-actions{gap:7px}.promo-actions a{padding:9px 10px}.sidebar .nav-list{overflow-x:auto}.sidebar .nav-item{min-width:62px;text-decoration:none}}
