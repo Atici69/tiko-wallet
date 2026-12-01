@@ -26,8 +26,7 @@ const state = {
   afterUnlock: "home",
   attempts: 0,
   cooldownUntil: 0,
-  revealTimer: null,
-  deleteArmed: false
+  revealTimer: null
 };
 
 function showStep(name) {
@@ -63,6 +62,16 @@ function renderHome(address) {
   $("#wallet-address").textContent = address || "—";
   $("#wallet-path").textContent = SOLANA_PATH;
   showStep("home");
+}
+
+// Cüzdanı olmayan biri için "kilit" ekranı anlamsız; bu yüzden kasa yoksa ana akışa dönülür.
+function requireVault() {
+  const vault = readVault();
+  if (!vault) {
+    showStep("welcome");
+    return null;
+  }
+  return vault;
 }
 
 /* ----------------------------- oluşturma ----------------------------- */
@@ -164,9 +173,8 @@ function goPin(mode) {
   $("#pin").value = "";
   $("#pin-confirm").value = "";
   setError("#pin-error", "");
-  $("#pin-address").textContent = state.pending?.address
-    ? `${mode === "restore" ? "Geri yüklenecek" : "Bu cüzdanın"} adresi: ${state.pending.address}`
-    : "";
+  const label = mode === "restore" ? "Geri yüklenecek adres" : "Bu cüzdanın adresi";
+  $("#pin-address").textContent = state.pending?.address ? `${label}: ${state.pending.address}` : "";
   showStep("pin");
 }
 
@@ -212,8 +220,8 @@ function startLock(after = "home") {
 }
 
 async function unlock() {
-  const vault = readVault();
-  if (!vault) return showStep("welcome");
+  const vault = requireVault();
+  if (!vault) return;
 
   if (Date.now() < state.cooldownUntil) {
     const seconds = Math.ceil((state.cooldownUntil - Date.now()) / 1000);
