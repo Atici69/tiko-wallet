@@ -86,3 +86,19 @@ test("asset detail and receive handlers are registered at page load", () => {
   assert.match(js, /render();s*$/);
   assert.doesNotMatch(js, /render();});/);
 });
+
+test("asset list supports name and ticker search", () => {
+  assert.match(html, /id="asset-search"/);
+  assert.match(js, /function renderAssetList/);
+  assert.match(js, /toLocaleLowerCase\("tr-TR"\)/);
+});
+test("activity list supports text search and direction filtering", () => {
+  assert.match(html, /id="activity-search"/);
+  assert.match(html, /id="activity-filter"/);
+  assert.match(js, /function renderActivityList/);
+  assert.match(js, /kind==="all"\|\|item.type===kind/);
+});
+test("search controls remain responsive on mobile", () => {
+  assert.match(css, /\.list-tools/);
+  assert.match(css, /@media\(max-width:700px\)\{\.list-tools/);
+});
