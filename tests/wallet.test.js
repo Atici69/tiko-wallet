@@ -6,11 +6,13 @@ import {
   base58Decode,
   base58Encode,
   checkMnemonicWords,
+  deriveEd25519Slip10,
   deriveSolanaAccount,
   entropyToMnemonic,
   generateMnemonic,
   mnemonicToSeed,
   normalizeMnemonic,
+  parseHardenedPath,
   pickVerificationWords,
   verifyMnemonic
 } from "../src/wallet/wallet-core.js";
@@ -83,12 +85,34 @@ test("aynı cümle her zaman aynı tohumu üretir", async () => {
   assert.notEqual(hex(first), hex(await mnemonicToSeed(CANONICAL, "baska")));
 });
 
-/* ----------------------------- SLIP-0010 / base58 ----------------------------- */
+/* ----------------------------- SLIP-0010 ----------------------------- */
+
+test("SLIP-0010 ed25519 resmi vektörü (m/0') doğru", async () => {
+  const seed = new Uint8Array([...Array(16).keys()]);
+  const { key, chainCode } = await deriveEd25519Slip10(seed, "m/0'");
+  assert.equal(hex(key), "68e0fe46dfb67e368c75379acec591dad19df3cde26e63b93a8e704f1dade7a3");
+  assert.equal(hex(chainCode), "8b59aa11380b624e81507a27fedda59fea6d0b779a778918a2fd3590e16e9c69");
+});
+
+test("yol ayrıştırma sertleştirme ve hataları denetler", () => {
+  assert.deepEqual(parseHardenedPath("m/44'/501'/0'/0'"), [44, 501, 0, 0]);
+  assert.deepEqual(parseHardenedPath("m/44h/501"), [44, 501]);
+  assert.throws(() => parseHardenedPath("m/44/501"), /sertleştirilmiş/);
+  assert.throws(() => parseHardenedPath("m/"), /en az bir adım/);
+  assert.throws(() => parseHardenedPath("44'/501'"), /m\//);
+});
+
+/* ----------------------------- base58 ----------------------------- */
 
 test("base58 kodlama ve çözme simetrik", () => {
   assert.equal(base58Encode(new Uint8Array(32)), "1".repeat(32));
+  assert.deepEqual([...base58Decode("1".repeat(32))], [...new Uint8Array(32)]);
+
   const bytes = new Uint8Array([0, 0, 1, 2, 3, 250, 255]);
   assert.deepEqual([...base58Decode(base58Encode(bytes))], [...bytes]);
+
+  assert.equal(base58Encode(new Uint8Array([0])), "1");
+  assert.equal(base58Encode(new Uint8Array([])), "");
   assert.throws(() => base58Decode("0OIl"), /base58/);
 });
 
@@ -100,7 +124,7 @@ test("pickVerificationWords benzersiz ve aralık içinde kelime seçer", () => {
   };
   const picked = pickVerificationWords(CANONICAL, 3, fakeRandom);
   assert.equal(picked.length, 3);
-  assert.equal(new Set(picked.map((item) => item.index)).size, 3);
+  assert.deepEqual(picked.map((item) => item.index), [2, 5, 11]);
   for (const item of picked) {
     assert.equal(CANONICAL.split(" ")[item.index], item.word);
   }
@@ -160,7 +184,7 @@ test("kasa şifreler ve doğru PIN ile çözer, yanlış PIN reddedilir", async 
   assert.equal(opened.mnemonic, CANONICAL);
   assert.equal(opened.address, "TestAdres123");
 
-  await assert.rejects(() => decryptVault(vault, "999999"), /PIN hatal/);
+  await assert.rejects(() => decryptVault(vault, "999999"), /PIN hatalı/);
 });
 
 test("her kasa farklı tuz ve IV kullanır", async () => {

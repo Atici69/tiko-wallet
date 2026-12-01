@@ -33,37 +33,35 @@ export function requireWebCrypto() {
   return api;
 }
 
-/* ----------------------------- metin yardımcıları ----------------------------- */
+/* ----------------------------- kelime kontrolü ----------------------------- */
 
 export function normalizeMnemonic(input) {
   return String(input ?? "")
     .normalize("NFKD")
     .toLowerCase()
-    .replace(/[.,;:!?()[\]{}"']/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+    .replace(/[\u2019`]/g, "'")
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
 }
 
-export function splitMnemonic(input) {
-  const normalized = normalizeMnemonic(input);
-  return normalized === "" ? [] : normalized.split(" ");
-}
-
-/** Senkron ön kontrol: kelime sayısı ve listede olup olmadığı. Kontrol basamağı için verifyMnemonic kullan. */
 export function checkMnemonicWords(input) {
-  const words = splitMnemonic(input);
-  const wordCount = words.length;
+  const normalized = normalizeMnemonic(input);
+  const words = normalized === "" ? [] : normalized.split(" ");
   const unknownWords = [...new Set(words.filter((word) => !WORD_INDEX.has(word)))];
   const errors = [];
 
-  if (wordCount !== 12 && wordCount !== 24) {
-    errors.push(`Kurtarma cümlesi 12 ya da 24 kelime olmalı (şu an ${wordCount}).`);
-  }
-  if (unknownWords.length > 0) {
-    errors.push(`Listede olmayan kelime: ${unknownWords.join(", ")}`);
+  if (words.length === 0) {
+    errors.push("Kurtarma cümlesi boş.");
+  } else if (words.length !== 12 && words.length !== 24) {
+    errors.push(`Cümle 12 ya da 24 kelime olmalı (şu an ${words.length}).`);
   }
 
-  return { words, wordCount, unknownWords, errors, ok: errors.length === 0 };
+  if (unknownWords.length > 0) {
+    errors.push(`BIP-39 listesinde olmayan kelime: ${unknownWords.join(", ")}.`);
+  }
+
+  return { words, wordCount: words.length, unknownWords, errors, ok: errors.length === 0 };
 }
 
 /* ----------------------------- BIP-39 ----------------------------- */
@@ -101,10 +99,12 @@ export async function entropyToMnemonic(entropy) {
   return words.join(" ");
 }
 
-/** Kurtarma cümlesini doğrular ve entropisini döndürür. Geçersizse hata fırlatır. */
-export async function mnemonicToEntropy(mnemonic) {
-  const check = checkMnemonicWords(mnemonic);
-  if (!check.ok) throw new WalletError(check.errors.join(" "), "bad_mnemonic");
+/** Cümleden entropiyi geri çıkarır ve kontrol basamağını doğrular. */
+export async function mnemonicToEntropy(input) {
+  const check = checkMnemonicWords(input);
+  if (!check.ok) {
+    throw new WalletError(check.errors.join(" "), check.unknownWords.length > 0 ? "unknown_word" : "bad_word_count");
+  }
 
   const indices = check.words.map((word) => WORD_INDEX.get(word));
   const totalBits = indices.length * 11;
@@ -125,7 +125,10 @@ export async function mnemonicToEntropy(mnemonic) {
   for (let i = 0; i < checksumBits; i += 1) {
     const expected = (hash[i >> 3] >> (7 - (i & 7))) & 1;
     if (bitArray[entropyBits + i] !== expected) {
-      throw new WalletError("Kurtarma cümlesi geçersiz: kelimeler listede var ama kontrol basamağı uyuşmuyor.", "bad_checksum");
+      throw new WalletError(
+        "Kurtarma cümlesi geçersiz: kelimeler listede var ama kontrol basamağı uyuşmuyor.",
+        "bad_checksum"
+      );
     }
   }
 
@@ -133,18 +136,26 @@ export async function mnemonicToEntropy(mnemonic) {
 }
 
 export async function verifyMnemonic(input) {
+  const check = checkMnemonicWords(input);
+  if (!check.ok) {
+    return {
+      ok: false,
+      code: check.unknownWords.length > 0 ? "unknown_word" : "bad_word_count",
+      error: check.errors.join(" ")
+    };
+  }
   try {
-    await mnemonicToEntropy(input);
+    await mnemonicToEntropy(check.words.join(" "));
     return { ok: true };
   } catch (error) {
     return { ok: false, code: error.code ?? "bad_mnemonic", error: error.message };
   }
 }
 
-/** Kriptografik olarak güvenli rastgelelikle yeni kurtarma cümlesi üretir. */
+/** Yeni rastgele cümle üretir (12 veya 24 kelime). */
 export async function generateMnemonic({ words = 12, random } = {}) {
   if (words !== 12 && words !== 24) {
-    throw new WalletError("12 veya 24 kelime seçilebilir.", "bad_word_count");
+    throw new WalletError("Cümle 12 ya da 24 kelime olabilir.", "bad_word_count");
   }
   const api = requireWebCrypto();
   const source = typeof random === "function" ? random : api.getRandomValues.bind(api);
@@ -156,43 +167,50 @@ export async function generateMnemonic({ words = 12, random } = {}) {
 /** BIP-39 tohumu: PBKDF2-HMAC-SHA512, 2048 tur, 64 bayt. */
 export async function mnemonicToSeed(mnemonic, passphrase = "") {
   const api = requireWebCrypto();
-  const password = normalizeMnemonic(mnemonic).normalize("NFKD");
-  if (password === "") throw new WalletError("Kurtarma cümlesi boş olamaz.", "empty_mnemonic");
-  const salt = `mnemonic${String(passphrase).normalize("NFKD")}`;
+  const password = normalizeMnemonic(mnemonic);
+  if (password === "") throw new WalletError("Kurtarma cümlesi boş.", "empty_mnemonic");
 
   const baseKey = await api.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await api.subtle.deriveBits(
-    { name: "PBKDF2", salt: encoder.encode(salt), iterations: 2048, hash: "SHA-512" },
+    { name: "PBKDF2", salt: encoder.encode(`mnemonic${passphrase}`), iterations: 2048, hash: "SHA-512" },
     baseKey,
     512
   );
   return new Uint8Array(bits);
 }
 
-/* ----------------------------- SLIP-0010 (ed25519) ----------------------------- */
+/* ----------------------------- SLIP-0010 ----------------------------- */
 
-async function hmacSha512(keyBytes, dataBytes) {
+async function hmacSha512(keyBytes, messageBytes) {
   const api = requireWebCrypto();
   const key = await api.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-512" }, false, ["sign"]);
-  const signature = await api.subtle.sign("HMAC", key, dataBytes);
+  const signature = await api.subtle.sign("HMAC", key, messageBytes);
   return new Uint8Array(signature);
 }
 
+/** Yolu ayrıştırır; ed25519 için tüm adımlar sertleştirilmiş olmak zorundadır. */
 export function parseHardenedPath(path) {
   const text = String(path ?? "").trim();
-  if (!text.startsWith("m/")) throw new WalletError(`Geçersiz yol: ${text}`, "bad_path");
-  const segments = text.slice(2).split("/");
+  if (!text.startsWith("m/")) {
+    throw new WalletError("Yol 'm/' ile başlamalı.", "bad_path");
+  }
+
+  const segments = text.slice(2).split("/").filter((segment) => segment !== "");
+  if (segments.length === 0) throw new WalletError("Yol en az bir adım içermeli.", "bad_path");
+
   return segments.map((segment) => {
-    if (!/^\d+'$/.test(segment)) {
-      throw new WalletError(`ed25519 yalnızca sertleştirilmiş adım destekler: ${segment}`, "bad_path");
+    const match = /^(\d+)(['hH])$/.exec(segment);
+    if (!match) {
+      throw new WalletError(`Yol adımı sertleştirilmiş olmalı (örn. 0'): ${segment}`, "bad_path");
     }
-    const index = Number(segment.slice(0, -1));
-    if (index > 0x7fffffff) throw new WalletError(`Yol adımı çok büyük: ${segment}`, "bad_path");
-    return index;
+    const value = Number(match[1]);
+    if (!Number.isSafeInteger(value) || value < 0 || value >= 0x80000000) {
+      throw new WalletError(`Yol adımı geçersiz: ${segment}`, "bad_path");
+    }
+    return value;
   });
 }
 
-/** SLIP-0010 ed25519 türetme. Tüm adımlar sertleştirilmiş olmalıdır. */
 export async function deriveEd25519Slip10(seed, path) {
   const indices = parseHardenedPath(path);
   const seedBytes = seed instanceof Uint8Array ? seed : new Uint8Array(seed);
@@ -227,6 +245,10 @@ export function base58Encode(bytes) {
   let zeros = 0;
   while (zeros < input.length && input[zeros] === 0) zeros += 1;
 
+  // Tümü sıfırsa sayı 0'dır: base58 gösterimi yalnızca baştaki '1'lerden oluşur.
+  let output = "1".repeat(zeros);
+  if (zeros === input.length) return output;
+
   const digits = [0];
   for (let i = zeros; i < input.length; i += 1) {
     let carry = input[i];
@@ -241,7 +263,6 @@ export function base58Encode(bytes) {
     }
   }
 
-  let output = "1".repeat(zeros);
   for (let i = digits.length - 1; i >= 0; i -= 1) output += BASE58_ALPHABET[digits[i]];
   return output;
 }
@@ -288,34 +309,32 @@ function base64UrlToBytes(value) {
 /** 32 baytlık ed25519 özel anahtarından 32 baytlık açık anahtarı üretir. */
 export async function ed25519PublicKey(secretKey) {
   const api = requireWebCrypto();
-  if (!(secretKey instanceof Uint8Array) || secretKey.length !== 32) {
-    throw new WalletError("ed25519 özel anahtarı 32 bayt olmalı.", "bad_secret_key");
-  }
+  const secret = secretKey instanceof Uint8Array ? secretKey : new Uint8Array(secretKey);
+  if (secret.length !== 32) throw new WalletError("ed25519 özel anahtarı 32 bayt olmalı.", "bad_key");
 
-  const pkcs8 = new Uint8Array(ED25519_PKCS8_PREFIX.length + secretKey.length);
+  const pkcs8 = new Uint8Array(ED25519_PKCS8_PREFIX.length + secret.length);
   pkcs8.set(ED25519_PKCS8_PREFIX, 0);
-  pkcs8.set(secretKey, ED25519_PKCS8_PREFIX.length);
+  pkcs8.set(secret, ED25519_PKCS8_PREFIX.length);
 
   let key;
   try {
-    key = await api.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, true, ["sign"]);
+    key = await api.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, false, ["sign"]);
   } catch {
     throw new WalletError(
-      "Bu tarayıcı ed25519 anahtarlarını desteklemiyor. Chrome 113+, Edge 113+, Safari 17+ veya Firefox 130+ dene.",
+      "Bu ortam ed25519 anahtarlarını desteklemiyor. Güncel bir tarayıcı ya da Node 20+ gerekir.",
       "no_ed25519"
     );
   }
 
   const jwk = await api.subtle.exportKey("jwk", key);
-  if (!jwk?.x) throw new WalletError("Açık anahtar okunamadı.", "no_public_key");
   return base64UrlToBytes(jwk.x);
 }
 
 export function solanaPath(account = 0, change = 0) {
-  return `m/44'/501'/${Number(account)}'/${Number(change)}'`;
+  return `m/44'/501'/${account}'/${change}'`;
 }
 
-/** Tohumdan Solana hesabı türetir (Phantom/Solflare ile aynı yol). */
+/** Solana hesabı: SLIP-0010 ed25519 + base58 adres. */
 export async function deriveSolanaAccount(seed, { account = 0, change = 0 } = {}) {
   const path = solanaPath(account, change);
   const { key } = await deriveEd25519Slip10(seed, path);
@@ -328,6 +347,8 @@ export async function deriveSolanaAccount(seed, { account = 0, change = 0 } = {}
   return { path, secretKey, publicKey, address: base58Encode(publicKey) };
 }
 
+/* ----------------------------- cüzdan ----------------------------- */
+
 /** Yeni cüzdan: cümle + tohum + ilk hesap. */
 export async function createWallet({ words = 12, account = 0 } = {}) {
   const mnemonic = await generateMnemonic({ words });
@@ -336,11 +357,11 @@ export async function createWallet({ words = 12, account = 0 } = {}) {
   return { mnemonic, seed, ...derived };
 }
 
-/** Var olan cümleden cüzdanı geri yükler. */
+/** Var olan cümleden cüzdanı geri kurar. */
 export async function restoreWallet(mnemonic, { account = 0 } = {}) {
   const check = await verifyMnemonic(mnemonic);
   if (!check.ok) throw new WalletError(check.error, check.code);
-  const normalized = normalizeMnemonic(mnemonic);
+  const normalized = checkMnemonicWords(mnemonic).words.join(" ");
   const seed = await mnemonicToSeed(normalized);
   const derived = await deriveSolanaAccount(seed, { account });
   return { mnemonic: normalized, seed, ...derived };
@@ -348,21 +369,24 @@ export async function restoreWallet(mnemonic, { account = 0 } = {}) {
 
 /** Doğrulama ekranı için rastgele kelime konumları seçer. */
 export function pickVerificationWords(mnemonic, count = 3, random) {
-  const words = splitMnemonic(mnemonic);
-  if (count > words.length) throw new WalletError("Doğrulama için kelime sayısı yetersiz.", "bad_verification_count");
+  const words = normalizeMnemonic(mnemonic).split(" ").filter(Boolean);
+  if (words.length === 0) throw new WalletError("Doğrulanacak cümle boş.", "empty_mnemonic");
+
+  const wanted = Math.min(Math.max(Number(count) || 3, 1), words.length);
   const api = requireWebCrypto();
   const source = typeof random === "function" ? random : api.getRandomValues.bind(api);
 
-  const positions = new Set();
+  const chosen = new Set();
+  const buffer = new Uint8Array(1);
   let guard = 0;
-  while (positions.size < count && guard < 500) {
-    const buffer = new Uint32Array(1);
+
+  while (chosen.size < wanted && guard < 10000) {
     source(buffer);
-    positions.add(buffer[0] % words.length);
+    chosen.add(buffer[0] % words.length);
     guard += 1;
   }
 
-  return [...positions]
+  return [...chosen]
     .sort((a, b) => a - b)
     .map((index) => ({ index, word: words[index] }));
 }
