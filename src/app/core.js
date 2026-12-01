@@ -27,7 +27,9 @@ function formatDecimal(value, digits) {
 }
 
 export function formatTRY(value, digits = 2) {
-  return `₺ ${formatDecimal(value, digits)}`;
+  const numeric = Number(value);
+  const safe = Number.isFinite(numeric) ? numeric : 0;
+  return `${safe < 0 ? "-" : ""}₺ ${formatDecimal(Math.abs(safe), digits)}`;
 }
 
 export function formatAmount(value, digits = 4) {
