@@ -1,7 +1,7 @@
 name: Tiko Wallet UI checks and source ZIP
 on:
   push:
-    branches: [ main, feature/token-campaign-foundation, release/audit-hardening-2026-12-01, feature/solana-devnet-readonly-2026-12-01, feature/tiko-fan-studio-prototype-2026-12-01 ]
+    branches: [ main, feature/token-campaign-foundation, release/audit-hardening-2026-12-01, feature/solana-devnet-readonly-2026-12-01, feature/tiko-fan-studio-prototype-2026-12-01, feature/tiko-community-hub-2026-12-01 ]
   pull_request:
     branches: [ main ]
 jobs:
