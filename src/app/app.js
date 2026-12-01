@@ -16,10 +16,14 @@ const qty = (value) => Number(value || 0).toLocaleString("tr-TR", { maximumFract
 const pct = (value) => `${Number(value) >= 0 ? "+" : ""}${Number(value || 0).toLocaleString("tr-TR", { maximumFractionDigits: 1 })}%`;
 
 function toNumber(value) {
-  const text = String(value ?? "").trim().replace(/\s/g, "");
+  let text = String(value ?? "").trim().replace(/\s/g, "");
   if (!text) return 0;
-  const normalized = text.includes(",") ? text.replace(/\./g, "").replace(",", ".") : text;
-  return Number(normalized) || 0;
+  if (text.includes(",")) {
+    text = text.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(text)) {
+    text = text.replace(/\./g, "");
+  }
+  return Number(text) || 0;
 }
 
 function ago(stamp) {
@@ -931,7 +935,10 @@ function resetDemo() {
 /* ------------------------------- olaylar ------------------------------- */
 
 const ACTIONS = {
-  tab: (element) => setTab(element.dataset.tab),
+  tab: (element) => {
+    if (ui.sheet) closeSheet();
+    setTab(element.dataset.tab);
+  },
   detail: (element) => openSheet({ kind: "detail", sym: element.dataset.sym }),
   trade: (element) => openSheet({ kind: "trade", mode: element.dataset.mode || "buy", sym: element.dataset.sym || "SOL" }),
   create: () => openSheet({ kind: "create" }),
