@@ -1,11 +1,11 @@
 # Tiko Wallet — Teslimat ve çalıştırma notları
 
-Bu dal, Tiko Wallet arayüz prototipini ve Tiko Fan ürün alanını içerir.
+Bu dal, Tiko Wallet arayüz prototipini, Tiko Fan alanını ve salt okunur Solana Devnet gezginini içerir.
 
 ## Ekranlar
 - `index.html`: Cüzdan ana sayfası (masaüstü + mobil)
 - `tiko-fan.html`: Token proje ve kampanya vitrini
-- `admin.html`: Yalnızca yerel kullanım için yönetim paneli tasarım prototipi
+- `admin.html`: Yalnızca yerel kullanım için yönetim paneli tasarım prototipi\n- `solana-devnet.html`: Solana Devnet üzerinde açık adres bakiyesi ve son imzaları salt okunur sorgulayan sayfa
 
 ## Yerel önizleme
 `index.html`, `tiko-fan.html` ve `admin.html` dosyalarını modern bir tarayıcıda açın. PWA kurulum/çevrimdışı kabuk özellikleri HTTPS veya localhost gerektirir.
@@ -15,7 +15,7 @@ Bu kaynak paketi şu anda bir Android APK değildir. PWA manifesti ve service wo
 
 ## Güvenlik durumu — kritik
 - `admin.html` kimlik doğrulama, sunucu oturumu, MFA veya rol/yetki denetimi uygulamaz. İnternete açık sunucuya yüklemeyin.
-- Bu depo bir UI demosudur; gerçek kullanıcı hesabı, bakiye, blockchain bağlantısı, anahtar yönetimi, imzalama veya transfer yoktur.
+- Ana portföy ekranı hâlâ kurgusaldır. Solana Devnet sayfası yalnızca herkese açık test ağı adreslerini okur; cüzdan oluşturmaz, anahtar saklamaz, imzalama veya transfer yapmaz. Gerçek fon kullanımı yoktur.
 - Service worker yalnızca açıkça listelenmiş genel statik dosyaları önbelleğe alır; admin sayfası ve API/diğer istekler önbelleğe alınmaz.
 - Özel anahtar, seed phrase, kurtarma kelimesi veya parola bu prototipe girilmemelidir.
 
