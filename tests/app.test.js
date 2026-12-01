@@ -83,7 +83,7 @@ test("demo profile does not request personal account credentials", () => {
 test("asset detail and receive handlers are registered at page load", () => {
   assert.match(js, /function openAssetDetail/);
   assert.match(js, /document.addEventListener("click"/);
-  assert.match(js, /render();s*$/);
+  assert.match(js, /render\\(\\);\\s*$/);
   assert.doesNotMatch(js, /render();});/);
 });
 
