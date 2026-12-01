@@ -59,6 +59,19 @@
         <div class="asset-list large" id="all-assets"></div>
       </section>
 
+
+      <section class="page" id="page-detail">
+        <div class="page-intro detail-intro"><button class="text-button" data-go="assets">← Varlıklara dön</button><p class="eyebrow">VARLIK DETAYI · DEMO</p><h1 id="detail-name">Bitcoin</h1><p class="muted">Bu ekrandaki tüm fiyat ve grafik verileri temsili örneklerdir.</p></div>
+        <div class="detail-overview"><div><span class="detail-label">Örnek portföy değeri</span><strong id="detail-value">₺ 112.430,20</strong><small id="detail-change">+1,8% · temsili değişim</small></div><div class="detail-coin" id="detail-coin">₿</div></div>
+        <div class="detail-chart-card"><div class="section-heading"><div><h2>Fiyat görünümü</h2><p class="muted">Canlı piyasa verisi değildir</p></div><span class="demo-chip">ÖRNEK GRAFİK</span></div>
+          <div class="chart-periods" role="group" aria-label="Grafik zaman aralığı"><button class="period-button active" data-period="1G">1G</button><button class="period-button" data-period="1H">1H</button><button class="period-button" data-period="1A">1A</button><button class="period-button" data-period="1Y">1Y</button><button class="period-button" data-period="Tümü">Tümü</button></div>
+          <svg class="detail-chart" viewBox="0 0 700 190" preserveAspectRatio="none" role="img" aria-label="Temsili fiyat çizgisi"><defs><linearGradient id="detail-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8be5c2" stop-opacity=".28"/><stop offset="1" stop-color="#8be5c2" stop-opacity="0"/></linearGradient></defs><path d="M0 145 C45 132 62 150 105 112 S165 130 205 94 S260 111 305 83 S360 100 405 61 S460 82 500 54 S555 72 600 35 S655 49 700 18 L700 190 L0 190Z" fill="url(#detail-area)"/><path d="M0 145 C45 132 62 150 105 112 S165 130 205 94 S260 111 305 83 S360 100 405 61 S460 82 500 54 S555 72 600 35 S655 49 700 18" fill="none" stroke="#8be5c2" stroke-width="3" stroke-linecap="round"/></svg>
+          <div class="chart-foot"><span>Temsili geçmiş</span><strong id="chart-period-label">Son 1 gün</strong></div>
+        </div>
+        <div class="detail-stats"><article><span>Örnek miktar</span><strong id="detail-amount">0.8421 BTC</strong></article><article><span>Örnek birim fiyat</span><strong id="detail-price">₺ 133.500,00</strong></article><article><span>Portföy payı</span><strong id="detail-share">%45,2</strong></article></div>
+        <div class="section-heading"><div><h2>Bu varlıkla ilgili hareketler</h2><p class="muted">Yalnızca demo kayıtları</p></div></div><div class="activity-card full" id="detail-activity"></div>
+      </section>
+
       <section class="page" id="page-activity">
         <div class="page-intro"><p class="eyebrow">GEÇMİŞ</p><h1>Hareketler</h1><p class="muted">Bu kayıtlar yalnızca arayüzü göstermek için üretilmiştir.</p></div>
         <div class="activity-card full" id="all-activity"></div>
