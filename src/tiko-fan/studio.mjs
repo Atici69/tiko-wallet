@@ -1,4 +1,4 @@
-import { safeReadJSON, safeWriteJSON } from "../shared/safe-storage.mjs";
+import { safeReadJSON, safeWriteJSON, getBrowserStorage } from "../shared/safe-storage.mjs";
 const KEY="tikoFanProjectDraftsV1", $=id=>document.getElementById(id);
 const ids=["community","ecosystem","treasury","reserve"], labels=["Topluluk","Ekosistem / geliştirme","Hazine / operasyon","Rezerv"], colors=["#66a8ff","#a995ff","#ffad68","#86e3c0"];
 const fmt=new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0});
@@ -14,7 +14,7 @@ export function validateProject(d){
  return e;
 }
 function formData(){return {name:$("project-name").value.trim(),symbol:$("project-symbol").value.trim().toUpperCase(),description:$("project-desc").value.trim(),network:$("network").value,supply:Number($("supply").value),decimals:Number($("decimals").value),supplyModel:$("supply-model").value,purpose:$("purpose").value,authority:$("authority").value,allocations:Object.fromEntries(ids.map(k=>[k,Number($("alloc-"+k).value)])),updatedAt:new Date().toISOString()};}
-function saved(){return safeReadJSON(localStorage,KEY,[],Array.isArray).filter(x=>validateProject(x).length===0);}
+function saved(){return safeReadJSON(getBrowserStorage(),KEY,[],Array.isArray).filter(x=>validateProject(x).length===0);}
 function message(t,bad=false){$("form-message").textContent=t;$("form-message").style.color=bad?"#ffc09c":"#86e3c0";}
 function render(d){
  $("preview-initial").textContent=(d.symbol||d.name||"T").slice(0,1).toUpperCase();$("preview-name").textContent=d.name||"Proje adı";$("preview-symbol").textContent=d.symbol||"TOKEN";$("preview-desc").textContent=d.description||"Proje açıklaman burada görünür.";
@@ -28,12 +28,12 @@ function showSaved(){const host=$("saved-projects");host.replaceChildren();const
  for(const item of list){const card=document.createElement("article");card.className="project-card";const h=document.createElement("h3"),s=document.createElement("small"),p=document.createElement("p"),supply=document.createElement("p"),actions=document.createElement("div"),load=document.createElement("button"),del=document.createElement("button");
  h.textContent=item.name;s.textContent=item.symbol+" · Yerel taslak";p.textContent=item.description;supply.textContent="Planlanan arz: "+fmt.format(item.supply);actions.className="project-actions";load.className="btn secondary";load.type="button";load.textContent="Düzenle";del.className="btn danger";del.type="button";del.textContent="Sil";
  load.addEventListener("click",()=>{for(const [id,value] of Object.entries({"project-name":item.name,"project-symbol":item.symbol,"project-desc":item.description,network:item.network,supply:item.supply,decimals:item.decimals,"supply-model":item.supplyModel,purpose:item.purpose,authority:item.authority}))$(id).value=value;ids.forEach(k=>$("alloc-"+k).value=item.allocations[k]);render(item);checkTotal();message("Taslak forma yüklendi.");$("studio").scrollIntoView({behavior:"smooth"});});
- del.addEventListener("click",()=>{const ok=safeWriteJSON(localStorage,KEY,saved().filter(x=>x.updatedAt!==item.updatedAt));showSaved();if(!ok)message("Tarayıcı depolaması kullanılamıyor; silme kalıcı kaydedilemedi.",true);});actions.append(load,del);card.append(h,s,p,supply,actions);host.append(card);
+ del.addEventListener("click",()=>{const ok=safeWriteJSON(getBrowserStorage(),KEY,saved().filter(x=>x.updatedAt!==item.updatedAt));showSaved();if(!ok)message("Tarayıcı depolaması kullanılamıyor; silme kalıcı kaydedilemedi.",true);});actions.append(load,del);card.append(h,s,p,supply,actions);host.append(card);
  }}
 function validPreview(){const d=formData(),errors=validateProject(d);if(errors.length){message(errors.join(" "),true);return null;}render(d);message("Önizleme güncellendi. Henüz token oluşturulmadı.");return d;}
 $("project-form").addEventListener("submit",e=>{e.preventDefault();validPreview();});
 $("project-form").addEventListener("input",()=>{checkTotal();const d=formData();if(!validateProject(d).length)render(d);});
-$("save-project").addEventListener("click",()=>{const d=validPreview();if(!d)return;const list=saved().filter(x=>x.symbol!==d.symbol);list.unshift(d);const ok=safeWriteJSON(localStorage,KEY,list.slice(0,20));showSaved();message(ok?"Taslak bu cihazın tarayıcısına kaydedildi.":"Tarayıcı depolaması kullanılamıyor; taslak kalıcı kaydedilemedi.",!ok);});
+$("save-project").addEventListener("click",()=>{const d=validPreview();if(!d)return;const list=saved().filter(x=>x.symbol!==d.symbol);list.unshift(d);const ok=safeWriteJSON(getBrowserStorage(),KEY,list.slice(0,20));showSaved();message(ok?"Taslak bu cihazın tarayıcısına kaydedildi.":"Tarayıcı depolaması kullanılamıyor; taslak kalıcı kaydedilemedi.",!ok);});
 $("export-project").addEventListener("click",()=>{const d=validPreview();if(!d)return;const blob=new Blob([JSON.stringify({format:"TikoFanLocalDraft",version:1,project:d},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=d.symbol.toLowerCase()+"-project-draft.json";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);message("JSON taslak dosyası hazırlandı.");});
 ids.forEach(k=>$("alloc-"+k).addEventListener("input",checkTotal));
 $("project-form").addEventListener("reset",()=>setTimeout(()=>{checkTotal();render(formData());message("Form temizlendi.");},0));
