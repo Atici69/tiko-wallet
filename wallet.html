@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050d20">
+  <meta name="description" content="Tiko Wallet — cihazda anahtar üretimi, 12 kelimelik yedek ve geri yükleme.">
+  <title>Tiko Wallet | Cüzdan Kur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles/main.css">
+  <link rel="stylesheet" href="src/styles/wallet.css">
+</head>
+<body>
+  <div class="wallet-shell">
+    <header class="wallet-top">
+      <a class="brand" href="index.html"><span class="brand-mark">t</span><span>Tiko<span class="brand-light">Wallet</span></span></a>
+      <a class="ghost-button" href="index.html">← Uygulamaya dön</a>
+    </header>
+
+    <main class="wallet-main">
+      <div class="wallet-warning">
+        <strong>Bu cüzdan henüz denetlenmedi.</strong> Anahtarlar gerçek ve standartlara uygun üretiliyor, ama yazılım güvenlik denetiminden geçmedi. Şimdilik gerçek para koyma; test ağında dene.
+      </div>
+
+      <section class="wallet-step" id="step-loading">
+        <p class="eyebrow">TIKO WALLET</p>
+        <h1>Hazırlanıyor…</h1>
+        <p class="muted">Cihazındaki kasa kontrol ediliyor.</p>
+      </section>
+
+      <section class="wallet-step" id="step-welcome" hidden>
+        <p class="eyebrow">YENİ BAŞLANGIÇ</p>
+        <h1>Cüzdanını cihazında oluştur</h1>
+        <p class="muted wallet-lead">Anahtarın bu cihazda üretilir, PIN'inle şifrelenir ve buradan çıkmaz. Kurtarma cümlesini yalnızca sen görürsün — kaybedersen kimse geri getiremez.</p>
+
+        <ul class="wallet-points">
+          <li><strong>Anahtar cihazda:</strong> tarayıcıda üretilir, sunucuya gönderilmez.</li>
+          <li><strong>12 kelimelik yedek:</strong> BIP-39 standardında, kâğıda yazman için.</li>
+          <li><strong>PIN koruması:</strong> kasa AES-GCM ile şifrelenir, PIN olmadan açılmaz.</li>
+        </ul>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="start-create" type="button">✦ Yeni cüzdan oluştur</button>
+          <button class="ghost-button" id="start-restore" type="button">↺ Cüzdanı geri yükle</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-create" hidden>
+        <p class="eyebrow">ADIM 1 / 3 · YEDEK</p>
+        <h1>Kurtarma cümlesi</h1>
+        <p class="muted wallet-lead">Bu 12 kelimeyi sırayla kâğıda yaz. Kimseyle paylaşma, ekran görüntüsü alma, buluta kaydetme. Bu cümleye sahip olan cüzdanına sahip olur.</p>
+
+        <ol class="mnemonic-grid" id="mnemonic-grid"></ol>
+
+        <div class="wallet-note">Bu cümleyi kaybedersen cüzdanını kurtaramazsın. Tiko ekibi dahil kimse senin yerine kurtaramaz.</div>
+
+        <label class="wallet-check"><input type="checkbox" id="ack-words"> Kelimeleri yazdım ve güvenli bir yerde sakladım.</label>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="continue-verify" type="button" disabled>Devam et</button>
+          <button class="ghost-button" id="cancel-create" type="button">Vazgeç</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-verify" hidden>
+        <p class="eyebrow">ADIM 2 / 3 · DOĞRULAMA</p>
+        <h1>Cümleni doğrula</h1>
+        <p class="muted wallet-lead">Doğru yazdığından emin olmak için üç kelimeyi istiyorum.</p>
+
+        <div class="verify-fields" id="verify-fields"></div>
+        <p class="step-error" id="verify-error" role="alert"></p>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="verify-submit" type="button">Doğrula</button>
+          <button class="ghost-button" id="verify-back" type="button">← Cümleye dön</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-restore" hidden>
+        <p class="eyebrow">GERİ YÜKLEME</p>
+        <h1>Kurtarma cümleni gir</h1>
+        <p class="muted wallet-lead">12 (ya da 24) kelimeyi sırayla yaz. Kelimeler yalnızca bu cihazda işlenir.</p>
+
+        <label class="wallet-label" for="restore-input">Kurtarma cümlesi</label>
+        <textarea id="restore-input" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="kelime1 kelime2 kelime3 …"></textarea>
+        <p class="step-error" id="restore-error" role="alert"></p>
+        <div class="result-message" id="restore-address"></div>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="restore-submit" type="button">Cüzdanı geri yükle</button>
+          <button class="ghost-button" id="restore-back" type="button">← Geri</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-pin" hidden>
+        <p class="eyebrow">ADIM 3 / 3 · KASA</p>
+        <h1>Cihaz PIN'i belirle</h1>
+        <p class="muted wallet-lead">Kurtarma cümlesi bu PIN ile şifrelenip yalnızca bu cihazda saklanır. PIN'i unutursan cüzdanı yedek cümleyle geri yüklersin.</p>
+
+        <div class="result-message" id="pin-address"></div>
+
+        <label class="wallet-label" for="pin">PIN (6-8 hane)</label>
+        <input id="pin" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="••••••">
+        <label class="wallet-label" for="pin-confirm">PIN tekrar</label>
+        <input id="pin-confirm" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" placeholder="••••••">
+        <p class="step-error" id="pin-error" role="alert"></p>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="pin-submit" type="button">Kasayı oluştur</button>
+          <button class="ghost-button" id="pin-back" type="button">← Geri</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-lock" hidden>
+        <p class="eyebrow">KİLİTLİ</p>
+        <h1>Cüzdan kilitli</h1>
+        <p class="muted wallet-lead">Devam etmek için PIN'ini gir.</p>
+
+        <label class="wallet-label" for="unlock-pin">PIN</label>
+        <input id="unlock-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••••">
+        <p class="step-error" id="unlock-error" role="alert"></p>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="unlock-submit" type="button">Kilidi aç</button>
+          <button class="ghost-button" id="unlock-forget" type="button">Bu cihazdaki cüzdanı sil</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-home" hidden>
+        <p class="eyebrow">CÜZDAN AÇIK</p>
+        <h1>Hesabın hazır</h1>
+        <p class="muted wallet-lead">Bu adres Solana ağı için türetildi. Özel anahtar yalnızca bu cihazda, PIN ile şifrelenmiş halde duruyor.</p>
+
+        <div class="address-card">
+          <span class="wallet-label">Solana adresi</span>
+          <code id="wallet-address">—</code>
+          <button class="ghost-button" id="copy-address" type="button">Adresi kopyala</button>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-tile"><span>Anahtar konumu</span><strong>Bu cihaz</strong><small>AES-GCM + PBKDF2</small></div>
+          <div class="wallet-tile"><span>Türetme yolu</span><strong id="wallet-path">—</strong><small>SLIP-0010 · ed25519</small></div>
+          <div class="wallet-tile"><span>Yedek</span><strong>12 kelime</strong><small>BIP-39</small></div>
+        </div>
+
+        <div class="wallet-actions">
+          <button class="ghost-button" id="show-backup" type="button">Yedek cümleyi göster</button>
+          <button class="ghost-button" id="lock-wallet" type="button">Kilitle</button>
+          <button class="ghost-button danger" id="delete-wallet" type="button">Cüzdanı sil</button>
+        </div>
+      </section>
+
+      <section class="wallet-step" id="step-reveal" hidden>
+        <p class="eyebrow">YEDEK</p>
+        <h1>Kurtarma cümlesi</h1>
+        <p class="muted wallet-lead">Kimseyle paylaşma. Bu ekran 60 saniye sonra kendiliğinden kapanır.</p>
+
+        <ol class="mnemonic-grid" id="reveal-grid"></ol>
+        <div class="wallet-note">Bu cümleyi gören, cüzdanındaki her şeye erişebilir.</div>
+
+        <div class="wallet-actions">
+          <button class="primary-button" id="hide-reveal" type="button">Gizle</button>
+        </div>
+      </section>
+
+      <p class="wallet-foot">© 2026 Tiko Wallet · Anahtar cihazda, yedek sende. Henüz denetlenmemiş bir prototip.</p>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="src/app/wallet-ui.js"></script>
+</body>
+</html>
