@@ -42,3 +42,12 @@ test("responsive mobile navigation rules exist", () => {
   assert.match(css, /@media\(max-width:700px\)/);
   assert.match(css, /\.sidebar\{width:100%;height:62px/);
 });
+
+
+test("mobile navigation exposes every page, including demo flows and settings", () => {
+  const nav = html.split('<nav class="nav-list">')[1].split("</nav>")[0];
+  for (const target of ["dashboard","assets","activity","receive","send","settings"]) {
+    assert.match(nav, new RegExp(`data-page="${target}"`));
+  }
+  assert.doesNotMatch(css, /data-page="receive"[^}]*display:\s*none|data-page="send"[^}]*display:\s*none/);
+});
