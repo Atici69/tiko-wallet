@@ -1,72 +1,49 @@
 # Tiko Wallet
 
-Tiko Wallet currently contains a responsive wallet UI demo plus a read-only Solana Devnet explorer for public testnet addresses. It is not a production wallet and does not custody or transfer assets.
+Tiko Wallet şu anda eğitim ve arayüz değerlendirmesi için hazırlanmış bir demo web uygulamasıdır. Gerçek varlık saklamaz, cüzdan anahtarı yönetmez ve transfer gerçekleştirmez.
 
-## Current milestone
+## Mevcut demo alanları
 
-- [x] Repository initialized
-- [x] Responsive dashboard for desktop and mobile
-- [x] Tiko Fan token project and campaign showcase
-- [x] Responsive admin dashboard prototype
-- [x] PWA manifest and offline UI shell
-- [x] Fictional BTC, ETH, BNB, SOL and TRX asset cards
-- [x] Example activity history
-- [x] Demo receive interaction (temporary page-only simulation)
-- [x] Send-flow preview without a recipient address
-- [x] Demo scope and safety documentation
-- [x] Dependency-free Node.js smoke tests
-- [x] GitHub Actions test workflow
-- [x] Read-only Solana Devnet public-address balance and signature lookup
+- Mobil/masaüstü cüzdan arayüzü ve kurgusal varlık kartları.
+- Demo alım kaydı ve gönderim akışı önizlemesi.
+- Solana Devnet üzerinde herkese açık adres için salt okunur bakiye/imza sorgusu.
+- Tiko Fan yerel proje planlayıcısı; taslak ve JSON dışa aktarımı.
+- Tiko Community yerel profil, örnek proje, yorum, puan ve demo moderasyon ekranları.
+- Yönetim paneli tasarım prototipi.
 
-## Run locally
+## Yerel çalıştırma
 
-Admin dashboard prototype: `admin.html`. Android APK packaging is not included yet; see `docs/DELIVERY.md`.
+Node.js 20+ gerekir.
 
-Requires Node.js 20 or newer for the test command.
+1. Depoyu indirin.
+2. `npm test` komutunu çalıştırın.
+3. Sayfaları localhost üzerinden açın: `index.html`, `solana-devnet.html`, `tiko-fan.html`, `community.html`.
 
-1. Download or clone this repository.
-2. Open `index.html` for the wallet demo, `solana-devnet.html` for the read-only Solana Devnet explorer, `tiko-fan.html` for Tiko Fan, or `admin.html` for the management dashboard in a modern browser.
-3. Run `npm test` to execute the smoke tests.
+Üçüncü taraf runtime bağımlılığı veya build adımı bulunmaz. Google Fonts internet varsa yüklenir; aksi durumda sistem fontları kullanılır.
 
-No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
+## Önemli güvenlik sınırları
 
-## Tiko Community prototype
+- Tüm portföy bakiyeleri, fiyatlar ve hareketler kurgusaldır.
+- Devnet ekranı yalnızca açık adres verisini okur.
+- Özel anahtar, seed phrase, kurtarma kelimesi veya parola girmeyin.
+- Community ve Fan verileri tarayıcıda yerel saklanır; gerçek hesap veya sunucu veritabanı yoktur.
+- `admin.html` yalnızca yerel tasarım prototipidir. Kimlik doğrulama/rol denetimi yoktur; canlı web köküne dağıtılmamalıdır.
+- Bu depo gerçek cüzdan hizmeti veya APK değildir.
 
-`community.html` provides fictional project discovery, a local nickname profile, join/leave controls, 1–5 star ratings, comments and a local report/moderation queue. All data stays in this browser; there is no server authentication or production moderation. See `docs/COMMUNITY_PROTOTYPE.md`.
+## Yayın öncesi kontrol listesi
 
-## Tiko Fan project studio
+- [ ] Mobil ve masaüstü gerçek cihaz testleri
+- [ ] Tarayıcı ve bağlantı bütünlüğü testleri
+- [ ] Admin için sunucu taraflı kimlik doğrulama ve yetkilendirme
+- [ ] API/veritabanı, veri gizliliği ve yedekleme altyapısı
+- [ ] Bağımsız güvenlik ve gizlilik değerlendirmesi
+- [ ] Hukuki/operasyonel yayın değerlendirmesi
+- [ ] Android uygulaması gerekiyorsa ayrı imzalı APK derlemesi ve cihaz testi
 
-`tiko-fan.html` now includes a local-only project planner: project metadata, supply plan, decimal precision, allocation validation (must total 100%), live preview, browser-local draft saving and JSON export. It does not mint tokens, connect wallets, sign transactions, trade, or send data to a blockchain.
+## Android / APK
 
-## Important safety boundaries
+Bu depoda APK yoktur. PWA, APK değildir. Ayrıntılar için `docs/DELIVERY.md` dosyasına bakın.
 
-The portfolio dashboard remains fictional. The separate Solana Devnet page makes read-only RPC calls for a public address (balance and recent signatures) on the Solana test network. It does not create/import wallets, generate/store private keys, request recovery phrases, sign/broadcast transactions, or handle real funds. All balances, prices and activity records are fictional. Demo interactions are not persistent and must never be interpreted as financial transactions.
+## Lisans
 
-Never enter real wallet credentials, private keys, recovery phrases or other secrets into this prototype.
-
-## Project structure
-
-```
-tiko-wallet/
-├── .github/workflows/ci.yml
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DEMO_SCOPE.md
-├── src/
-│   ├── app/app.js
-│   └── styles/main.css
-├── src/devnet/
-│   ├── solana-devnet.mjs
-│   └── solana-devnet-ui.mjs
-├── tests/
-│   ├── app.test.js
-│   └── solana-devnet.test.mjs
-├── index.html
-├── solana-devnet.html
-├── package.json
-└── README.md
-```
-
-## License
-
-No license has been granted yet. All rights are reserved unless a license file is added.
+Henüz lisans verilmemiştir. Ayrı bir lisans dosyası eklenene kadar tüm hakları saklıdır.
