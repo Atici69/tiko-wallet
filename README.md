@@ -14,7 +14,7 @@ Tiko Wallet is an educational wallet-interface prototype. The current milestone 
 - [x] Dependency-free Node.js smoke tests
 - [x] GitHub Actions test workflow
 
-## Run locally
+## Run locally\n\nAdmin dashboard prototype: `admin.html`. Android APK packaging is not included yet; see `docs/DELIVERY.md`.
 
 Requires Node.js 20 or newer for the test command.
 
