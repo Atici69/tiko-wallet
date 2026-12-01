@@ -84,7 +84,7 @@ test("asset detail and receive handlers are registered at page load", () => {
   assert.match(js, /function openAssetDetail/);
   assert.ok(js.includes('document.addEventListener("click"'));
   assert.match(js, /render\(\);\s*$/);
-  assert.doesNotMatch(js, /render();});/);
+  assert.equal(js.includes("render();});"), false);
 });
 
 test("asset list supports name and ticker search", () => {
