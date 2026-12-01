@@ -67,3 +67,22 @@ test("asset cards open details and timeframe controls only change demo labels", 
 test("asset detail layout adapts to mobile", () => {
   assert.match(css, /\.detail-stats\{grid-template-columns:1fr/);
 });
+
+test("portfolio allocation is clearly marked as fictional demo data", () => {
+  assert.match(html, /Temsili oranlar/);
+  assert.match(html, /id="distribution-legend"/);
+  assert.match(js, /function renderDistribution/);
+  assert.match(js, /conic-gradient/);
+});
+test("demo profile does not request personal account credentials", () => {
+  assert.match(html, /Yerel önizleme profili/);
+  assert.match(html, /Gerçek hesap, e-posta veya kişisel bilgi kullanılmaz/);
+  const settings = html.split('id="page-settings"')[1].split("</section>")[0];
+  assert.doesNotMatch(settings, /<input|type="password"|recovery|seed.?phrase/i);
+});
+test("asset detail and receive handlers are registered at page load", () => {
+  assert.match(js, /function openAssetDetail/);
+  assert.match(js, /document.addEventListener("click"/);
+  assert.match(js, /render();s*$/);
+  assert.doesNotMatch(js, /render();});/);
+});
