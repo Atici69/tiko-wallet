@@ -24,6 +24,11 @@ test("all local HTML href and src targets resolve to existing files", () => {
   assert.deepEqual(missing, []);
 });
 
+test("public home does not link to the unprotected admin prototype", () => {
+  const home = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.equal(home.includes('href="admin.html"'), false);
+});
+
 test("admin prototype is excluded from offline public cache assets", () => {
   const sw = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
   const assets = sw.split("const STATIC_ASSETS = [")[1]?.split("];")[0] || "";
