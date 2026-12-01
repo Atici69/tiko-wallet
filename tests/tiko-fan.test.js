@@ -1,6 +1,6 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const root=path.resolve(__dirname,".."),src=fs.readFileSync(path.join(root,"src/tiko-fan/studio.mjs"),"utf8"),html=fs.readFileSync(path.join(root,"tiko-fan.html"),"utf8");
-const validate=(()=>{const box={};vm.runInNewContext(src.replace("export function validateProject","function validateProject")+";globalThis.validateProject=validateProject;",box);return box.validateProject;})();
+const validate=(()=>{const box={};vm.runInNewContext(src.slice(0,src.indexOf("function formData")).replace("export function validateProject","function validateProject")+";globalThis.validateProject=validateProject;",box);return box.validateProject;})();
 const good={name:"Tiko Fan",symbol:"TIKO",description:"Topluluk projesi",supply:1000000,decimals:9,allocations:{community:40,ecosystem:25,treasury:20,reserve:15}};
 test("project planner is local-only and does not mint or trade",()=>{assert.match(html,/YEREL TASLAK/);assert.match(html,/blokzincire işlem göndermez/);assert.doesNotMatch(src,/sendTransaction|signTransaction|wallet\.connect|api\.devnet\.solana\.com/);});
 test("valid project and 100 percent allocation pass",()=>assert.deepEqual(validate(good),[]));
