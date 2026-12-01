@@ -13,13 +13,14 @@ import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
 
 /**
- * Sitenin tamamını (index.html + wallet.html + src/) assets/www içinden,
+ * Sitenin tamamını (app.html + index.html + wallet.html + src/) assets/www içinden,
  * güvenli bir https:// kökeni üzerinden gösterir; böylece WebCrypto çalışır.
+ * Uygulama doğrudan cüzdan ekranıyla (app.html) açılır.
  */
 public class MainActivity extends Activity {
 
     private static final String START_URL =
-            "https://appassets.androidplatform.net/assets/www/index.html";
+            "https://appassets.androidplatform.net/assets/www/app.html";
 
     private WebView webView;
 

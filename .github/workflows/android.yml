@@ -47,7 +47,7 @@ jobs:
         run: |
           set -e
           mkdir -p android/app/src/main/assets/www
-          cp index.html wallet.html android/app/src/main/assets/www/
+          cp index.html app.html wallet.html android/app/src/main/assets/www/
           cp -r src android/app/src/main/assets/www/src
           find android/app/src/main/assets/www -type f | sed 's#android/app/src/main/assets/www/##'
 
@@ -62,7 +62,7 @@ jobs:
           unzip -l "$APK" | awk '{print $4}' | grep -E '^assets/www/' > /tmp/apk-assets.txt || true
           echo "APK icindeki site dosyalari:"
           grep -E '\.(html|css|js)$' /tmp/apk-assets.txt
-          for f in index.html wallet.html src/styles/main.css src/app/ui.js src/app/wallet-ui.js src/wallet/wallet-core.js src/wallet/vault.js src/wallet/wordlist.js; do
+          for f in index.html app.html wallet.html src/styles/main.css src/styles/app.css src/app/app.js src/app/ui.js src/app/wallet-ui.js src/wallet/wallet-core.js src/wallet/vault.js src/wallet/wordlist.js; do
             if ! grep -qx "assets/www/$f" /tmp/apk-assets.txt; then
               echo "EKSIK DOSYA: assets/www/$f"
               exit 1
