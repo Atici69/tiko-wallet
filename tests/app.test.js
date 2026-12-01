@@ -118,3 +118,20 @@ test("notification center supports toggle, dismiss, and Escape without external 
   assert.doesNotMatch(js, /fetch\s*\(|WebSocket/);
   assert.match(css, /\.notification-panel\[hidden\]\{display:none\}/);
 });
+
+
+test("service worker caches only an explicit public static asset allowlist", () => {
+  const sw = fs.readFileSync(path.join(root, "service-worker.js"), "utf8");
+  assert.match(sw, /STATIC_ASSETS/);
+  assert.match(sw, /STATIC_PATHS\.has\(url\.pathname\)/);
+  assert.match(sw, /url\.origin !== self\.location\.origin/);
+  assert.doesNotMatch(sw, /admin\.html/);
+  assert.doesNotMatch(sw, /c\.put\(e\.request/);
+});
+
+test("admin preview is clearly marked as non-production and non-indexable", () => {
+  const admin = fs.readFileSync(path.join(root, "admin.html"), "utf8");
+  assert.match(admin, /noindex,nofollow,noarchive/);
+  assert.match(admin, /CANLIYA AÇMAYIN/);
+  assert.match(admin, /sunucu tarafı oturum/);
+});
