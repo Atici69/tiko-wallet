@@ -10,6 +10,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/main.css">
+  <style>
+    a.nav-item { display: flex; align-items: center; gap: 0.6rem; width: 100%; text-decoration: none; }
+    a.nav-wallet { color: var(--mint); border: 1px solid rgba(139, 229, 194, 0.35); }
+    .demo-banner a, .security-note a { color: var(--mint); font-weight: 600; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -19,6 +24,7 @@
       </a>
       <div class="demo-label"><span class="pulse"></span> DEMO MODU</div>
       <nav class="nav-list">
+        <a class="nav-item nav-wallet" href="wallet.html"><span class="nav-icon">◉</span> Cüzdan</a>
         <button class="nav-item active" data-page="dashboard" type="button"><span class="nav-icon">⌂</span> Genel Bakış</button>
         <button class="nav-item" data-page="assets" type="button"><span class="nav-icon">◇</span> Varlıklar</button>
         <button class="nav-item" data-page="activity" type="button"><span class="nav-icon">⇅</span> Hareketler</button>
@@ -28,7 +34,7 @@
         <button class="nav-item" data-page="security" type="button"><span class="nav-icon">◈</span> Güvenlik</button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-note">Bu arayüz eğitim ve tasarım gösterimidir. Gerçek varlık, özel anahtar veya kurtarma cümlesi içermez.</div>
+        <div class="sidebar-note">Bu sayfa eğitim amaçlı bir arayüz demosudur, bakiyeler kurgusaldır. Gerçek cüzdan için Cüzdan sayfasını kullan.</div>
         <div class="profile">
           <div class="avatar">TK</div>
           <div><strong>Demo Kullanıcı</strong><small>Yerel örnekleme</small></div>
@@ -59,7 +65,7 @@
         </div>
       </header>
 
-      <div class="demo-banner"><strong>Örnek görünüm:</strong> Tüm bakiyeler, fiyatlar ve hareketler kurgusaldır. Bu sürüm cüzdan oluşturmaz, anahtar üretmez, imzalamaz ve gerçek para göndermez.</div>
+      <div class="demo-banner"><strong>Örnek görünüm:</strong> Buradaki bakiyeler, fiyatlar ve hareketler kurgusaldır ve zincire bağlı değildir. Gerçek cüzdan (cihazda anahtar üretimi, 12 kelimelik yedek) için <a href="wallet.html">Cüzdan sayfasını aç</a>.</div>
 
       <section class="page active" id="page-dashboard">
         <div class="welcome-row">
@@ -318,13 +324,13 @@
           <article class="security-card"><div class="security-icon">◇</div><h2>Sunucuda hiçbir sır yok</h2><p>Bu depo hiçbir anahtar, tohum cümlesi veya yedek saklamaz. Demo sayfaları parola ya da cümle istemez.</p></article>
         </div>
         <div class="security-note">
-          <strong>Bu demo neden anahtar üretmiyor?</strong>
-          <p>Tarayıcıda üretilen cümleyi gerçek cüzdan sanmak kolay bir hata. Bu yüzden demo bilinçli olarak anahtar üretmez. Gerçek sürüm mobil uygulama veya eklenti olacak; cümle cihazda üretilecek, ekranda bir kez gösterilecek ve hiçbir sunucuya gitmeyecek.</p>
+          <strong>Cüzdan artık gerçekten çalışıyor</strong>
+          <p>Ayrı bir sayfa olarak cihazında çalışan bir cüzdan var: 12 kelimelik BIP-39 yedeği üretir, üç kelimeyle doğrular, PIN ile şifreleyip yalnızca bu cihazda saklar. Denediğin cümle gerçek bir Solana adresi üretir; hiçbir bilgi sunucuya gitmez. <a href="wallet.html">Cüzdanı aç →</a></p>
         </div>
-        <div class="section-heading"><div><h2>Güvenlik kontrol listesi</h2><p class="muted">Gerçek sürümde uygulanacak maddeler</p></div></div>
+        <div class="section-heading"><div><h2>Güvenlik kontrol listesi</h2><p class="muted">Durum</p></div></div>
         <div class="security-list">
-          <div class="settings-card"><div><strong>Cihazda şifreli saklama</strong><p class="muted">PIN veya biyometri ile açılan şifreli kasa</p></div><span class="settings-value good">Planlandı</span></div>
-          <div class="settings-card"><div><strong>Kurtarma cümlesi doğrulama</strong><p class="muted">Kelimelerin doğru sırada yazıldığını kontrol eden adım</p></div><span class="settings-value good">Planlandı</span></div>
+          <div class="settings-card"><div><strong>Cihazda şifreli saklama</strong><p class="muted">PIN veya biyometri ile açılan şifreli kasa</p></div><span class="settings-value good">Hazır</span></div>
+          <div class="settings-card"><div><strong>Kurtarma cümlesi doğrulama</strong><p class="muted">Kelimelerin doğru sırada yazıldığını kontrol eden adım</p></div><span class="settings-value good">Hazır</span></div>
           <div class="settings-card"><div><strong>İşlem öncesi önizleme</strong><p class="muted">Adres, tutar ve ağ komisyonu onay ekranı</p></div><span class="settings-value good">Planlandı</span></div>
           <div class="settings-card"><div><strong>Oltalama koruması</strong><p class="muted">Cümleyi siteye yazdırmayan akış, resmi olmayan bağlantı uyarısı</p></div><span class="settings-value good">Planlandı</span></div>
         </div>
