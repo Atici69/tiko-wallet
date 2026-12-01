@@ -29,3 +29,9 @@ test("admin prototype is excluded from offline public cache assets", () => {
   const assets = sw.split("const STATIC_ASSETS = [")[1]?.split("];")[0] || "";
   assert.equal(assets.includes("admin.html"), false);
 });
+
+test("public preview packaging excludes the admin prototype and test sources", () => {
+  const workflow = fs.readFileSync(path.join(root, ".github/workflows/ci.yml"), "utf8");
+  assert.match(workflow, /zip -r tiko-wallet-source-preview\\.zip[\\s\\S]*"admin\\.html"/);
+  assert.match(workflow, /unzip -l tiko-wallet-source-preview\\.zip[\\s\\S]*admin/);
+});
