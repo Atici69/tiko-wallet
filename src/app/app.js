@@ -27,11 +27,23 @@ function renderDistribution(){
   $(".distribution-donut").style.background=`conic-gradient(${segments.map(s=>`${s.asset.color} ${s.start}% ${s.end}%`).join(",")})`;
   $("#distribution-legend").innerHTML=segments.map(s=>`<div class="legend-item"><span class="legend-dot" style="background:${s.asset.color}"></span><span>${s.asset.name}</span><strong>%${s.share.toFixed(1).replace(".",",")}</strong></div>`).join("");
 }
+
+function renderAssetList(query=""){
+  const term=query.trim().toLocaleLowerCase("tr-TR");
+  const filtered=assets.filter(asset=>(asset.name+" "+asset.symbol).toLocaleLowerCase("tr-TR").includes(term));
+  $("#all-assets").innerHTML=filtered.length?filtered.map(assetMarkup).join(""):'<div class="empty-state">Aramana uygun demo varlık bulunamadı.</div>';
+}
+function renderActivityList(){
+  const term=($("#activity-search")?.value||"").trim().toLocaleLowerCase("tr-TR");
+  const kind=$("#activity-filter")?.value||"all";
+  const filtered=activities.filter(item=>(kind==="all"||item.type===kind)&&(item.title+" "+item.detail+" "+item.amount).toLocaleLowerCase("tr-TR").includes(term));
+  $("#all-activity").innerHTML=filtered.length?filtered.map(activityMarkup).join(""):'<div class="empty-state">Bu filtrelerle eşleşen demo hareketi yok.</div>';
+}
 function render(){
   $("#dashboard-assets").innerHTML=assets.slice(0,4).map(assetMarkup).join("");
-  $("#all-assets").innerHTML=assets.map(assetMarkup).join("");
+  renderAssetList($("#asset-search")?.value||"");
   $("#dashboard-activity").innerHTML=activities.slice(0,3).map(activityMarkup).join("");
-  $("#all-activity").innerHTML=activities.map(activityMarkup).join("");
+  renderActivityList();
   $("#activity-count").textContent=activities.length;
   const options=assets.map(a=>`<option value="${a.symbol}">${a.name} (${a.symbol})</option>`).join("");
   $("#receive-asset").innerHTML=options; $("#send-asset").innerHTML=options;
@@ -81,6 +93,9 @@ $("#simulate-receive").addEventListener("click",()=>{
   result.textContent=`Demo kaydı oluşturuldu: ${amount} ${symbol}. Gerçek varlık alınmadı ve cüzdana para yatırılmadı.`;
   $("#receive-amount").value=""; render();
 });
+$("#asset-search").addEventListener("input",event=>renderAssetList(event.target.value));
+$("#activity-search").addEventListener("input",renderActivityList);
+$("#activity-filter").addEventListener("change",renderActivityList);
 $("#simulate-send").addEventListener("click",()=>{
   const symbol=$("#send-asset").value, amount=Number($("#send-amount").value), result=$("#send-result");
   if(!Number.isFinite(amount)||amount<=0){result.textContent="Lütfen sıfırdan büyük örnek bir miktar gir.";return;}
