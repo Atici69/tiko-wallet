@@ -53,6 +53,7 @@ jobs:
           SRC=deploy/public
           cp "$SRC"/index.html "$SRC"/app.html "$SRC"/wallet.html android/app/src/main/assets/www/
           cp -r "$SRC"/src android/app/src/main/assets/www/src
+          if [ -d "$SRC/vendor" ]; then cp -r "$SRC/vendor" android/app/src/main/assets/www/vendor; fi
           if [ -d "$SRC/assets" ]; then cp -r "$SRC/assets" android/app/src/main/assets/www/assets; fi
 
       - name: Build (release if signed, else debug)
