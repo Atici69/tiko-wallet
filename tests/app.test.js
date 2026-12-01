@@ -102,3 +102,19 @@ test("search controls remain responsive on mobile", () => {
   assert.match(css, /\.list-tools/);
   assert.match(css, /@media\(max-width:700px\)\{\.list-tools/);
 });
+
+
+test("notification center contains only clearly labeled fictional demo notices", () => {
+  assert.match(html, /id="notification-panel"/);
+  assert.match(html, /Yalnızca arayüz örnekleri/);
+  assert.match(html, /tamamen kurgusaldır/);
+  assert.match(html, /özel anahtar veya kurtarma kelimesi girmeyin/);
+});
+test("notification center supports toggle, dismiss, and Escape without external services", () => {
+  assert.match(html, /aria-expanded="false"/);
+  assert.match(js, /function closeNotifications/);
+  assert.match(js, /notification-dismiss/);
+  assert.match(js, /event.key==="Escape"/);
+  assert.doesNotMatch(js, /fetch\s*\(|WebSocket/);
+  assert.match(css, /\.notification-panel\[hidden\]\{display:none\}/);
+});
