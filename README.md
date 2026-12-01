@@ -5,7 +5,7 @@ Tiko Wallet is an educational wallet-interface prototype. The current milestone 
 ## Current milestone
 
 - [x] Repository initialized
-- [x] Responsive dashboard for desktop and mobile
+- [x] Responsive dashboard for desktop and mobile\n- [x] Tiko Fan token project and campaign showcase\n- [x] Responsive admin dashboard prototype\n- [x] PWA manifest and offline UI shell
 - [x] Fictional BTC, ETH, BNB, SOL and TRX asset cards
 - [x] Example activity history
 - [x] Demo receive interaction (temporary page-only simulation)
@@ -14,12 +14,12 @@ Tiko Wallet is an educational wallet-interface prototype. The current milestone 
 - [x] Dependency-free Node.js smoke tests
 - [x] GitHub Actions test workflow
 
-## Run locally
+## Run locally\n\nAdmin dashboard prototype: `admin.html`. Android APK packaging is not included yet; see `docs/DELIVERY.md`.
 
 Requires Node.js 20 or newer for the test command.
 
 1. Download or clone this repository.
-2. Open `index.html` in a modern browser to preview the interface.
+2. Open `index.html` for the wallet, `tiko-fan.html` for Tiko Fan, or `admin.html` for the management dashboard in a modern browser.
 3. Run `npm test` to execute the smoke tests.
 
 No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
