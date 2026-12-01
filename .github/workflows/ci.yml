@@ -17,7 +17,8 @@ jobs:
       - name: Run demo safety, UI and link-integrity checks (Node.js 20, link and delivery)
         run: npm test
       - name: Package source preview
-        run: zip -r tiko-wallet-source-preview.zip . -x ".git/*" ".github/*"
+        run: zip -r tiko-wallet-source-preview.zip . -x ".git/*" ".github/*" "admin.html" "tests/*" "tiko-wallet-source-preview.zip"
+          if unzip -l tiko-wallet-source-preview.zip | grep -qE "[[:space:]]admin\\.html$"; then echo "Admin prototype must not be included in the public preview ZIP"; exit 1; fi
       - name: Upload source ZIP
         uses: actions/upload-artifact@v4
         with:
