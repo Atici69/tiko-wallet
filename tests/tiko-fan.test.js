@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,".."),src=fs.readFileSync(path.join(root,"src/
 const validate=(()=>{const box={};vm.runInNewContext(src.slice(0,src.indexOf("function formData")).replace("export function validateProject","function validateProject")+";globalThis.validateProject=validateProject;",box);return box.validateProject;})();
 const good={name:"Tiko Fan",symbol:"TIKO",description:"Topluluk projesi",supply:1000000,decimals:9,allocations:{community:40,ecosystem:25,treasury:20,reserve:15}};
 test("project planner is local-only and does not mint or trade",()=>{assert.match(html,/YEREL TASLAK/);assert.match(html,/blokzincire işlem göndermez/);assert.doesNotMatch(src,/sendTransaction|signTransaction|wallet\.connect|api\.devnet\.solana\.com/);});
-test("valid project and 100 percent allocation pass",()=>assert.deepEqual(validate(good),[]));
+test("valid project and 100 percent allocation pass",()=>assert.equal(validate(good).length,0));
 test("invalid ticker, blank description and zero supply are rejected",()=>{assert.ok(validate({...good,symbol:"TIKO!"}).length);assert.ok(validate({...good,description:" "}).length);assert.ok(validate({...good,supply:0}).length);});
 test("allocation must total exactly 100 percent",()=>assert.ok(validate({...good,allocations:{...good.allocations,reserve:14}}).some(x=>x.includes("%100"))));
 test("unsupported decimals and fractional allocations are rejected",()=>{assert.ok(validate({...good,decimals:8}).length);assert.ok(validate({...good,allocations:{...good.allocations,community:40.5}}).length);});
