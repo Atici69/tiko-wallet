@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css">
+  <link rel="stylesheet" href="src/styles/main.css">\n  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <div class="app-shell">
@@ -99,9 +99,9 @@
         <div class="settings-card"><div><strong>Güvenlik yaklaşımı</strong><p class="muted">Bu sürüm hiçbir gizli cüzdan verisi istemez.</p></div><span class="setting-value good">Gizli bilgi istemez</span></div>
         <div class="settings-card"><div><strong>Proje sürümü</strong><p class="muted">İlk arayüz prototipi</p></div><span class="setting-value">0.1.0</span></div>
       </section>
-      <footer class="footer">© 2026 Tiko Wallet <span>·</span> Eğitim amaçlı arayüz prototipi · Gerçek finansal hizmet değildir.</footer>
+      <footer class="footer">© 2026 Tiko Wallet <span>·</span> Eğitim amaçlı arayüz prototipi · Gerçek finansal hizmet değildir. <span>·</span> <a href="admin.html" style="color:#62b5ff">Yönetim paneli önizlemesi</a></footer>
     </main>
   </div>
-  <script src="src/app/app.js"></script>
+  <script src="src/app/app.js"></script>\n  <script>if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script>
 </body>
 </html>
