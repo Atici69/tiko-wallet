@@ -16,5 +16,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run demo safety and UI checks
+      - name: Check module syntax
+        run: |
+          node --check src/app/core.js
+          node --check src/app/ui.js
+      - name: Run unit tests
         run: npm test

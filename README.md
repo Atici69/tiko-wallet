@@ -1,52 +1,55 @@
 # Tiko Wallet
 
-Tiko Wallet is an educational wallet-interface prototype. The current milestone is a responsive, browser-based demo with fictional balances and simulated interactions.
+Tiko Wallet, egitim ve tasarim amacli bir cuzdan prototipidir. Tek sayfada dort sey bir arada:
+cuzdan paneli, kripto takas simulasyonu, topluluk/fan merkezi ve token studyosu.
 
-## Current milestone
+## Bu surumde neler var
 
-- [x] Repository initialized
-- [x] Responsive dashboard for desktop and mobile
-- [x] Fictional BTC, ETH, BNB, SOL and TRX asset cards
-- [x] Example activity history
-- [x] Demo receive interaction (temporary page-only simulation)
-- [x] Send-flow preview without a recipient address
-- [x] Demo scope and safety documentation
-- [x] Dependency-free Node.js smoke tests
-- [x] GitHub Actions test workflow
+- Genel bakis: kurgusal portfoy toplami, varlik dagilimi, son hareketler
+- Varliklar ve varlik detayi: ornek miktar, birim fiyat, portfoy payi, temsili grafik
+- Takas: iki varlik arasinda demo kur, komisyon (%0,35) ve kayma (%0,5) hesabi
+- Demo alim ve gonderim akislari (adres istemez, islem imzalamaz)
+- Topluluk: kampanyalar, topluluk tokenlari, akis ve begeni etkilesimi
+- Token Studyo: isim, sembol, arz ve aciklama ile token taslagi olusturma + canli onizleme
+- Guvenlik sayfasi: non-custodial modelin nasil calisacagi ve kontrol listesi
 
-## Run locally
+## Calistirma
 
-Requires Node.js 20 or newer for the test command.
+Gereksinim yok. Depoyu indir ve `index.html` dosyasini modern bir tarayicida ac.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser to preview the interface.
-3. Run `npm test` to execute the smoke tests.
+Testler icin Node.js 20 veya uzeri gerekir:
 
-No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
-
-## Important safety boundaries
-
-This repository is a UI demonstration only. It does not connect to blockchain networks, create or import wallets, generate or store private keys, request recovery phrases, sign or broadcast transactions, or handle real funds. All balances, prices and activity records are fictional. Demo interactions are not persistent and must never be interpreted as financial transactions.
-
-Never enter real wallet credentials, private keys, recovery phrases or other secrets into this prototype.
-
-## Project structure
-
-```
-tiko-wallet/
-├── .github/workflows/ci.yml
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DEMO_SCOPE.md
-├── src/
-│   ├── app/app.js
-│   └── styles/main.css
-├── tests/app.test.js
-├── index.html
-├── package.json
-└── README.md
+```bash
+npm test
 ```
 
-## License
+Bagimlilik, derleme adimi veya ucuncu taraf calisma zamani yoktur.
 
-No license has been granted yet. All rights are reserved unless a license file is added.
+## Mimari
+
+```
+index.html            tum sayfalar (cuzdan, takas, topluluk, studyo, guvenlik)
+src/app/core.js       saf mantik: para/varlik hesabi, takas kotasyonu, token dogrulama
+src/app/ui.js         DOM katmani: render, olaylar, demo durumu
+src/styles/main.css   tema ve duyarli yerlesim
+tests/core.test.js    core.js icin gercek birim testleri (node --test)
+```
+
+`core.js` DOM'a bagli degildir; bu yuzden tarayicida ve testlerde ayni kod calisir.
+
+## Guvenlik siniri
+
+Bu depo bir arayuz prototipidir. Su islemleri **yapmaz**:
+
+- Cuzdan olusturmaz, ozel anahtar veya tohum cumlesi uretmez/saklamaz
+- Parmola ya da kurtarma cumlesi istemez
+- Islem imzalamaz, blokzincire baglanmaz, gercek para gondermez
+- Fiyat akisi cekmez; tum tutarlar kurgusaldir ve sayfa yenilenince sifirlanir
+
+Gercek cuzdan surumu mobil uygulama veya tarayici eklentisi olacak: anahtar cihazda
+uretilir ve sifreli saklanir, kurtarma cumlesi yalnizca kullanicida kalir, sunucuda hicbir
+sir tutulmaz. Ayrintilar icin `docs/ARCHITECTURE.md` ve `docs/DEMO_SCOPE.md` dosyalarina bak.
+
+## Lisans
+
+Henuz lisans verilmedi. Bir lisans dosyasi eklenene kadar tum haklar saklidir.
