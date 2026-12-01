@@ -24,7 +24,7 @@ Requires Node.js 20 or newer for the test command.
 
 No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
 
-## Tiko Fan project studio\n\n`tiko-fan.html` now includes a local-only project planner: project metadata, supply plan, decimal precision, allocation validation (must total 100%), live preview, browser-local draft saving and JSON export. It does not mint tokens, connect wallets, sign transactions, trade, or send data to a blockchain.\n\n## Important safety boundaries
+## Tiko Community prototype\n\n`community.html` provides fictional project discovery, a local nickname profile, join/leave controls, 1–5 star ratings, comments and a local report/moderation queue. All data stays in this browser; there is no server authentication or production moderation. See `docs/COMMUNITY_PROTOTYPE.md`.\n\n## Tiko Fan project studio\n\n`tiko-fan.html` now includes a local-only project planner: project metadata, supply plan, decimal precision, allocation validation (must total 100%), live preview, browser-local draft saving and JSON export. It does not mint tokens, connect wallets, sign transactions, trade, or send data to a blockchain.\n\n## Important safety boundaries
 
 The portfolio dashboard remains fictional. The separate Solana Devnet page makes read-only RPC calls for a public address (balance and recent signatures) on the Solana test network. It does not create/import wallets, generate/store private keys, request recovery phrases, sign/broadcast transactions, or handle real funds. All balances, prices and activity records are fictional. Demo interactions are not persistent and must never be interpreted as financial transactions.
 
