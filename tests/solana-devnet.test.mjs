@@ -52,7 +52,7 @@ test("Devnet page clearly identifies testnet and requests only a public address"
   assert.match(html, /salt okunur/i);
   assert.match(html, /type="text"/);
   assert.doesNotMatch(html, /<input[^>]*(?:type="password"|seed|private|recovery)/i);
-  assert.match(html, /Gerçek para kullanmaz/);
+  assert.match(html, /gerçek para kullanmaz/i);
 });
 test("Devnet UI renders RPC data with textContent and has no signing action", async () => {
   const fs = await import("node:fs");
