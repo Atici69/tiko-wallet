@@ -1,7 +1,8 @@
 const test=require("node:test"),assert=require("node:assert/strict");
-(async()=>{})();
 test("display names are bounded and reject markup characters",async()=>{const m=await import("../src/community/community.mjs");assert.equal(m.validDisplayName("Yakın Topluluk"),true);assert.equal(m.validDisplayName("x"),false);assert.equal(m.validDisplayName("<script>"),false);assert.equal(m.validDisplayName("a".repeat(25)),false);});
 test("comments require 2 to 500 plain-text characters",async()=>{const m=await import("../src/community/community.mjs");assert.equal(m.validComment("Güzel bir fikir."),true);assert.equal(m.validComment("x"),false);assert.equal(m.validComment("<b>test</b>"),false);assert.equal(m.validComment("a".repeat(501)),false);});
 test("ratings are limited to integer values from one to five",async()=>{const m=await import("../src/community/community.mjs");for(let n=1;n<=5;n++)assert.equal(m.validRating(n),true);assert.equal(m.validRating(0),false);assert.equal(m.validRating(6),false);assert.equal(m.validRating(2.5),false);});
 test("rating average ignores invalid values and rounds to one decimal",async()=>{const m=await import("../src/community/community.mjs");assert.equal(m.averageRating([5,4,3,0,7]),4);assert.equal(m.averageRating([],4.7),4.7);});
 test("community UI uses textContent and has no unsafe HTML injection",async()=>{const fs=require("node:fs"),html=fs.readFileSync("community.html","utf8"),js=fs.readFileSync("src/community/community.mjs","utf8");assert.match(html,/YEREL DEMO/);assert.match(js,/textContent/);assert.doesNotMatch(js,/innerHTML/);assert.doesNotMatch(js,/eval\s*\(/);});
+
+test("project rating weights existing community average and validates local votes",async()=>{const m=await import("../src/community/community.mjs");assert.equal(m.calculateProjectRating(4.6,24,[5]),4.6);assert.equal(m.calculateProjectRating(4,2,[5,3]),4);assert.equal(m.calculateProjectRating(4.2,0,[5,4]),4.5);});
