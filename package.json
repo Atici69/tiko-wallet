@@ -1,9 +1,13 @@
 {
-  "name": "tiko-wallet-demo",
-  "version": "0.1.0",
+  "name": "tiko-wallet",
+  "version": "0.2.0",
   "private": true,
-  "description": "Educational demo-only wallet interface",
+  "type": "module",
+  "description": "Tiko Wallet — egitim amacli cuzdan, takas ve topluluk tokeni prototipi",
   "scripts": {
     "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
