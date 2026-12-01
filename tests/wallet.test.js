@@ -96,7 +96,7 @@ test("SLIP-0010 ed25519 resmi vektörü (m/0') doğru", async () => {
 
 test("yol ayrıştırma sertleştirme ve hataları denetler", () => {
   assert.deepEqual(parseHardenedPath("m/44'/501'/0'/0'"), [44, 501, 0, 0]);
-  assert.deepEqual(parseHardenedPath("m/44h/501"), [44, 501]);
+  assert.deepEqual(parseHardenedPath("m/44h/501H"), [44, 501]);
   assert.throws(() => parseHardenedPath("m/44/501"), /sertleştirilmiş/);
   assert.throws(() => parseHardenedPath("m/"), /en az bir adım/);
   assert.throws(() => parseHardenedPath("44'/501'"), /m\//);

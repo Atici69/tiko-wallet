@@ -318,7 +318,8 @@ export async function ed25519PublicKey(secretKey) {
 
   let key;
   try {
-    key = await api.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, false, ["sign"]);
+    // extractable: açık anahtarı JWK üzerinden okumak için gerekli.
+    key = await api.subtle.importKey("pkcs8", pkcs8, { name: "Ed25519" }, true, ["sign"]);
   } catch {
     throw new WalletError(
       "Bu ortam ed25519 anahtarlarını desteklemiyor. Güncel bir tarayıcı ya da Node 20+ gerekir.",
