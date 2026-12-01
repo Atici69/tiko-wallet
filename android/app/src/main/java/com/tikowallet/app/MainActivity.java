@@ -4,23 +4,14 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.KeyEvent;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import androidx.webkit.WebViewAssetLoader;
-
-/**
- * Sitenin tamamını (app.html + index.html + wallet.html + src/) assets/www içinden,
- * güvenli bir https:// kökeni üzerinden gösterir; böylece WebCrypto çalışır.
- * Uygulama doğrudan cüzdan ekranıyla (app.html) açılır.
- */
 public class MainActivity extends Activity {
 
     private static final String START_URL =
-            "https://appassets.androidplatform.net/assets/www/app.html";
+            "https://tiko-wallet-abkect.freebuff.site/";
 
     private WebView webView;
 
@@ -28,10 +19,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
-                .build();
 
         webView = new WebView(this);
         WebSettings settings = webView.getSettings();
@@ -43,12 +30,7 @@ public class MainActivity extends Activity {
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
 
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return assetLoader.shouldInterceptRequest(request.getUrl());
-            }
-        });
+        webView.setWebViewClient(new WebViewClient());
 
         setContentView(webView);
 
