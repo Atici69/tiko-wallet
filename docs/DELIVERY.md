@@ -7,13 +7,13 @@ Bu dal; cüzdan arayüz demosunu, Tiko Fan yerel proje planlayıcısını, Commu
 - `tiko-fan.html`: Tarayıcıda yerel proje planlayıcısı; taslak kaydı ve JSON dışa aktarımı.
 - `community.html`: Yerel profil, örnek projeler, yorum, puanlama ve demo moderasyon kuyruğu.
 - `solana-devnet.html`: Herkese açık Solana Devnet adresi için salt okunur bakiye ve imza sorgusu.
-- `admin.html`: Yalnızca yönetim paneli tasarım demosu; gerçek erişim denetimi yoktur.
+- `admin.html`: Yalnızca yönetim paneli tasarım demosu; gerçek erişim denetimi yoktur. Kaynak depoda inceleme için tutulur, herkese açık önizleme ZIP'ine alınmaz.
 
 ## Yerel çalıştırma
 Node.js 20+ kurulu ortamda `npm test` komutunu çalıştırın. Statik sayfaları localhost üzerinden sunun veya geliştirme ortamında açın. PWA service worker ve ana ekrana ekleme davranışı HTTPS veya localhost gerektirir.
 
 ## Dağıtım sınırları
-Bu kaynak deposu tek başına üretim cüzdanı değildir. Demo statik web önizlemesi olarak değerlendirilebilir. **`admin.html` herkese açık canlı web köküne yüklenmemelidir.** Noindex/no-store meta yönergeleri erişim kontrolü değildir; dosyanın URL'sini bilen herkes statik dosyayı açabilir. Admin paneli ancak sunucu taraflı kimlik doğrulama ve rol/yetki denetimi eklendikten sonra dağıtılabilir.
+Bu kaynak deposu tek başına üretim cüzdanı değildir. Demo statik web önizlemesi olarak değerlendirilebilir. **`admin.html` herkese açık canlı web köküne yüklenmemelidir.** GitHub Actions tarafından üretilen önizleme ZIP'i bu dosyayı ve test klasörünü dışarıda bırakır; ZIP'in içinde yönetim paneli yoktur. Noindex/no-store meta yönergeleri erişim kontrolü değildir; dosyanın URL'sini bilen herkes statik dosyayı açabilir. Admin paneli ancak sunucu taraflı kimlik doğrulama ve rol/yetki denetimi eklendikten sonra dağıtılabilir.
 
 Community yorumları, puanları ve profilleri yalnızca tarayıcı localStorage alanında tutulur. Kullanıcı hesabı, merkezi veri tabanı veya gerçek moderatör yetkisi bulunmaz. Tiko Fan taslakları da yereldir.
 
