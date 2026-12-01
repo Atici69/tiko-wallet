@@ -11,12 +11,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/main.css">
   <link rel="stylesheet" href="src/styles/wallet.css">
+  <style>
+    a.primary-button, a.ghost-button { display: block; text-align: center; text-decoration: none; }
+  </style>
 </head>
 <body>
   <div class="wallet-shell">
     <header class="wallet-top">
       <a class="brand" href="index.html"><span class="brand-mark">t</span><span>Tiko<span class="brand-light">Wallet</span></span></a>
-      <a class="ghost-button" href="index.html">← Uygulamaya dön</a>
+      <a class="ghost-button" href="app.html">← Uygulamaya dön</a>
     </header>
 
     <main class="wallet-main">
@@ -146,6 +149,7 @@
         </div>
 
         <div class="wallet-actions">
+          <a class="primary-button" href="app.html">◉ Uygulamayı aç · varlıklar, takas, topluluk</a>
           <button class="ghost-button" id="show-backup" type="button">Yedek cümleyi göster</button>
           <button class="ghost-button" id="lock-wallet" type="button">Kilitle</button>
           <button class="ghost-button danger" id="delete-wallet" type="button">Cüzdanı sil</button>
