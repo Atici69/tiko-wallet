@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles/main.css">
+  <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
   <div class="app-shell">
@@ -20,6 +21,8 @@
       <div class="demo-label"><span class="pulse"></span> DEMO MODU</div>
       <nav class="nav-list">
         <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Genel Bakış</button>
+        <a class="nav-item" href="tiko-fan.html"><span class="nav-icon">✦</span> Tiko Fan</a>
+        <a class="nav-item" href="solana-devnet.html"><span class="nav-icon">◎</span> Solana Devnet</a>
         <button class="nav-item" data-page="assets"><span class="nav-icon">◈</span> Varlıklar</button>
         <button class="nav-item" data-page="activity"><span class="nav-icon">↕</span> Hareketler</button>
         <button class="nav-item" data-page="receive"><span class="nav-icon">↓</span> Demo Alım</button>
@@ -43,6 +46,7 @@
 
       <section class="page active" id="page-dashboard">
         <div class="welcome-row"><div><p class="eyebrow">DEMO HESAP</p><h1>Tekrar hoş geldin.</h1><p class="muted">Örnek cüzdan görünümünü buradan inceleyebilirsin.</p></div><button class="primary-button" data-go="receive">＋ Demo varlık ekle</button></div>
+        <section class="tiko-fan-promo"><div><span class="promo-kicker">TIKO FAN · TOKEN STÜDYOSU</span><h2>Tokenini üret. Satışa hazırla. Tiko’da pazarla.</h2><p>Proje profilini oluştur, topluluğunu büyüt ve tanıtım sürecini tek yerden yönet.</p><div class="promo-actions"><a href="tiko-fan.html#create-modal">Token Oluştur</a><a href="tiko-fan.html#kesfet">Tokenleri Keşfet →</a></div></div><div class="promo-symbol">✦</div></section>
         <div class="balance-grid">
           <article class="balance-card"><div class="balance-top"><span>Toplam demo portföy</span><span class="eye">◉</span></div><div class="total-balance" id="total-balance">₺ 248.590,40</div><div class="balance-change"><span class="change-up">↗ %2,4</span><span> · örnek değişim</span></div><div class="balance-chart"><svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-label="Temsili portföy grafiği"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9cf0cf" stop-opacity=".35"/><stop offset="1" stop-color="#9cf0cf" stop-opacity="0"/></linearGradient></defs><path d="M0 76 C35 72 42 82 75 60 S120 67 150 50 S190 60 220 39 S270 52 300 32 S340 46 375 28 S420 44 450 20 S500 34 530 15 S570 27 600 8 L600 100 L0 100Z" fill="url(#area)"/><path d="M0 76 C35 72 42 82 75 60 S120 67 150 50 S190 60 220 39 S270 52 300 32 S340 46 375 28 S420 44 450 20 S500 34 530 15 S570 27 600 8" fill="none" stroke="#8be5c2" stroke-width="3" stroke-linecap="round"/></svg></div></article>
           <article class="mini-stat"><div class="stat-icon purple">◈</div><span>Demo varlık sayısı</span><strong>5</strong><small>Örnek kayıt</small></article>
@@ -97,9 +101,10 @@
         <div class="settings-card"><div><strong>Güvenlik yaklaşımı</strong><p class="muted">Bu sürüm hiçbir gizli cüzdan verisi istemez.</p></div><span class="setting-value good">Gizli bilgi istemez</span></div>
         <div class="settings-card"><div><strong>Proje sürümü</strong><p class="muted">İlk arayüz prototipi</p></div><span class="setting-value">0.1.0</span></div>
       </section>
-      <footer class="footer">© 2026 Tiko Wallet <span>·</span> Eğitim amaçlı arayüz prototipi · Gerçek finansal hizmet değildir.</footer>
+      <footer class="footer">© 2026 Tiko Wallet <span>·</span> Eğitim amaçlı arayüz prototipi · Gerçek finansal hizmet değildir. <span>·</span> <a href="admin.html" style="color:#62b5ff">Yönetim paneli önizlemesi</a></footer>
     </main>
   </div>
   <script src="src/app/app.js"></script>
+  <script>if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});</script>
 </body>
 </html>
