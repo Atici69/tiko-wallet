@@ -14,7 +14,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run demo safety and UI checks
+      - name: Run demo safety, UI and link-integrity checks
         run: npm test
       - name: Package source preview
         run: zip -r tiko-wallet-source-preview.zip . -x ".git/*" ".github/*"
