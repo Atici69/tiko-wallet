@@ -1,39 +1,51 @@
 # Tiko Wallet
 
-Tiko Wallet is an educational, non-custodial wallet interface prototype. The current milestone is limited to a local demo with fictional balances and simulated activity.
+Tiko Wallet is an educational wallet-interface prototype. The current milestone is a responsive, browser-based demo with fictional balances and simulated interactions.
 
-## Project status
+## Current milestone
 
 - [x] Repository initialized
-- [ ] Responsive wallet dashboard
-- [ ] Demo assets and fictional balances
-- [ ] Simulated receive/send screens (no blockchain submission)
-- [ ] Accessibility and UI tests
-- [ ] Security and architecture review
+- [x] Responsive dashboard for desktop and mobile
+- [x] Fictional BTC, ETH, BNB, SOL and TRX asset cards
+- [x] Example activity history
+- [x] Demo receive interaction (temporary page-only simulation)
+- [x] Send-flow preview without a recipient address
+- [x] Demo scope and safety documentation
+- [x] Dependency-free Node.js smoke tests
+- [x] GitHub Actions test workflow
 
-## Safety boundaries
+## Run locally
 
-This repository is currently a demo project. It does not connect to blockchain networks, create or import private keys, store seed phrases, broadcast transactions, or handle real funds. Do not enter real wallet credentials or secrets.
+Requires Node.js 20 or newer for the test command.
 
-Any future test-network experiment must use clearly labeled test assets and be reviewed separately. Production custody, key management, and real-value transfers are out of scope for this prototype.
+1. Download or clone this repository.
+2. Open `index.html` in a modern browser to preview the interface.
+3. Run `npm test` to execute the smoke tests.
 
-## Planned structure
+No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
+
+## Important safety boundaries
+
+This repository is a UI demonstration only. It does not connect to blockchain networks, create or import wallets, generate or store private keys, request recovery phrases, sign or broadcast transactions, or handle real funds. All balances, prices and activity records are fictional. Demo interactions are not persistent and must never be interpreted as financial transactions.
+
+Never enter real wallet credentials, private keys, recovery phrases or other secrets into this prototype.
+
+## Project structure
 
 ```
 tiko-wallet/
+├── .github/workflows/ci.yml
 ├── docs/
-│   └── ARCHITECTURE.md
+│   ├── ARCHITECTURE.md
+│   └── DEMO_SCOPE.md
 ├── src/
-│   ├── styles/
-│   └── app/
-├── tests/
-├── .gitignore
+│   ├── app/app.js
+│   └── styles/main.css
+├── tests/app.test.js
+├── index.html
+├── package.json
 └── README.md
 ```
-
-## Local preview
-
-A runnable interface will be added in a later commit. Until then, this repository contains project documentation and setup conventions.
 
 ## License
 
