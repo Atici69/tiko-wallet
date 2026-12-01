@@ -3,13 +3,9 @@ name: Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - "android/**"
-      - "index.html"
-      - "wallet.html"
-      - "src/**"
-      - ".github/workflows/android.yml"
+    branches:
+      - main
+      - feature/tiko-wallet-v2-2026-12-01
 
 permissions:
   contents: write
