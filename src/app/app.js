@@ -73,6 +73,30 @@ function openAssetDetail(symbol){
   $("#chart-period-label").textContent="Son 1 gün";
   showPage("detail");
 }
+const notificationToggle=$("#notification-toggle");
+const notificationPanel=$("#notification-panel");
+function closeNotifications(){
+  notificationPanel.hidden=true;
+  notificationToggle.setAttribute("aria-expanded","false");
+}
+notificationToggle.addEventListener("click",()=>{
+  const opening=notificationPanel.hidden;
+  notificationPanel.hidden=!opening;
+  notificationToggle.setAttribute("aria-expanded",String(opening));
+});
+$("#notification-close").addEventListener("click",closeNotifications);
+$("#notification-list").addEventListener("click",event=>{
+  const dismiss=event.target.closest(".notification-dismiss");
+  if(!dismiss) return;
+  dismiss.closest(".notification-item").remove();
+  $("#notification-empty").hidden=$("#notification-list").children.length!==0;
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&!notificationPanel.hidden){
+    closeNotifications();
+    notificationToggle.focus();
+  }
+});
 document.querySelectorAll("[data-page]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.go)));
 document.addEventListener("click",event=>{
