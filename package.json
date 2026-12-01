@@ -1,0 +1,9 @@
+{
+  "name": "tiko-wallet-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Educational demo-only wallet interface",
+  "scripts": {
+    "test": "node --test"
+  }
+}
