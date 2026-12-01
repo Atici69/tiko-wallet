@@ -1,0 +1,9 @@
+const test=require("node:test");const assert=require("node:assert/strict");const fs=require("node:fs");const path=require("node:path");const root=path.resolve(__dirname,"..");const admin=fs.readFileSync(path.join(root,"admin.html"),"utf8");const home=fs.readFileSync(path.join(root,"index.html"),"utf8");const manifest=fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8");const delivery=fs.readFileSync(path.join(root,"docs/DELIVERY.md"),"utf8");
+test("admin dashboard includes all required management areas",()=>{for(const id of ["overview","users","wallets","tokens","campaigns","community","logs","security"])assert.match(admin,new RegExp('id="page-'+id+'"'));});
+test("admin prototype clearly labels mock data and warns it is not production-secure",()=>{assert.match(admin,/tamamen kurgusaldır/i);assert.match(admin,/yalnızca örnek arayüzdür/i);assert.match(admin,/Gerçek kullanıcı, cüzdan, bakiye veya işlem verisi içermez/i);});
+test("admin tables support token and user filtering",()=>{assert.match(admin,/function filterTokens/);assert.match(admin,/#user-search/);});
+test("public wallet home does not link to the unprotected admin mock and registers service worker",()=>{assert.doesNotMatch(home,/href="admin\.html"/);assert.match(home,/serviceWorker\.register/);});
+test("PWA manifest is valid JSON and install display is standalone",()=>{const m=JSON.parse(manifest);assert.equal(m.display,"standalone");assert.equal(m.lang,"tr-TR");});
+test("delivery notes do not claim an APK exists",()=>{assert.match(delivery,/şu anda bir Android APK değildir/i);assert.match(delivery,/Android\/Capacitor/i);});
+
+test("admin community moderation is a local mock queue with filter and review controls",()=>{assert.match(admin,/id="community-reports"/);assert.match(admin,/function filterCommunityReports/);assert.match(admin,/data-community-action="review"/);assert.match(admin,/data-community-action="hide"/);assert.match(admin,/gerçek raporları almaz/i);});

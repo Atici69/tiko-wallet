@@ -1,52 +1,39 @@
 # Tiko Wallet
 
-Tiko Wallet is an educational wallet-interface prototype. The current milestone is a responsive, browser-based demo with fictional balances and simulated interactions.
+Tiko Wallet şu anda eğitim ve arayüz değerlendirmesi için hazırlanmış bir demo web uygulamasıdır. Gerçek varlık saklamaz, cüzdan anahtarı yönetmez ve transfer gerçekleştirmez.
 
-## Current milestone
+## Mevcut demo alanları
+- Mobil/masaüstü cüzdan arayüzü ve kurgusal varlık kartları.
+- Demo alım kaydı ve gönderim akışı önizlemesi.
+- Solana Devnet üzerinde herkese açık adres için salt okunur bakiye/imza sorgusu.
+- Tiko Fan yerel proje planlayıcısı; taslak ve JSON dışa aktarımı.
+- Tiko Community yerel profil, örnek proje, yorum, puan ve demo moderasyon ekranları.
+- Yönetim paneli tasarım prototipi.
 
-- [x] Repository initialized
-- [x] Responsive dashboard for desktop and mobile
-- [x] Fictional BTC, ETH, BNB, SOL and TRX asset cards
-- [x] Example activity history
-- [x] Demo receive interaction (temporary page-only simulation)
-- [x] Send-flow preview without a recipient address
-- [x] Demo scope and safety documentation
-- [x] Dependency-free Node.js smoke tests
-- [x] GitHub Actions test workflow
+## Yerel çalıştırma
+Node.js 20+ gerekir. Depoyu indirin, `npm test` komutunu çalıştırın ve sayfaları localhost üzerinden açın: `index.html`, `solana-devnet.html`, `tiko-fan.html`, `community.html`.
 
-## Run locally
+Üçüncü taraf runtime bağımlılığı veya build adımı bulunmaz. Google Fonts internet varsa yüklenir; aksi durumda sistem fontları kullanılır.
 
-Requires Node.js 20 or newer for the test command.
+## Önemli güvenlik sınırları
+- Tüm portföy bakiyeleri, fiyatlar ve hareketler kurgusaldır.
+- Devnet ekranı yalnızca açık adres verisini okur.
+- Özel anahtar, seed phrase, kurtarma kelimesi veya parola girmeyin.
+- Community ve Fan verileri tarayıcıda yerel saklanır; gerçek hesap veya sunucu veritabanı yoktur.
+- `admin.html` yalnızca yerel tasarım prototipidir. Kimlik doğrulama/rol denetimi yoktur; canlı web köküne dağıtılmamalıdır.
+- Bu depo gerçek cüzdan hizmeti veya APK değildir.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser to preview the interface.
-3. Run `npm test` to execute the smoke tests.
+## Yayın öncesi kontrol listesi
+- [ ] Mobil ve masaüstü gerçek cihaz testleri
+- [ ] Tarayıcı ve bağlantı bütünlüğü testleri
+- [ ] Admin için sunucu taraflı kimlik doğrulama ve yetkilendirme
+- [ ] API/veritabanı, veri gizliliği ve yedekleme altyapısı
+- [ ] Bağımsız güvenlik ve gizlilik değerlendirmesi
+- [ ] Hukuki/operasyonel yayın değerlendirmesi
+- [ ] Android uygulaması gerekiyorsa ayrı imzalı APK derlemesi ve cihaz testi
 
-No build step or third-party runtime dependency is required. The page uses Google Fonts when an internet connection is available and falls back to system fonts otherwise.
+## Android / APK
+Bu depoda APK yoktur. PWA, APK değildir. Ayrıntılar için `docs/DELIVERY.md` dosyasına bakın.
 
-## Important safety boundaries
-
-This repository is a UI demonstration only. It does not connect to blockchain networks, create or import wallets, generate or store private keys, request recovery phrases, sign or broadcast transactions, or handle real funds. All balances, prices and activity records are fictional. Demo interactions are not persistent and must never be interpreted as financial transactions.
-
-Never enter real wallet credentials, private keys, recovery phrases or other secrets into this prototype.
-
-## Project structure
-
-```
-tiko-wallet/
-├── .github/workflows/ci.yml
-├── docs/
-│   ├── ARCHITECTURE.md
-│   └── DEMO_SCOPE.md
-├── src/
-│   ├── app/app.js
-│   └── styles/main.css
-├── tests/app.test.js
-├── index.html
-├── package.json
-└── README.md
-```
-
-## License
-
-No license has been granted yet. All rights are reserved unless a license file is added.
+## Lisans
+Henüz lisans verilmemiştir. Ayrı bir lisans dosyası eklenene kadar tüm hakları saklıdır.

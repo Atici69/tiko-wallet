@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07142b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Tiko Wallet Solana Devnet salt okunur test ağı bağlantısı.">
+<title>Tiko Wallet | Solana Devnet</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#07142b;color:#eaf1ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0,#16345b 0,transparent 45%),#07142b}.wrap{max-width:900px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:38px}.brand{font-size:22px;font-weight:800}.brand b{color:#75e0b6}.top a{color:#9bb8d9;text-decoration:none}.tag{display:inline-block;border:1px solid #5c9d87;color:#9ce8c9;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700;letter-spacing:.06em}.hero h1{font-size:clamp(30px,6vw,48px);margin:18px 0 10px}.muted{color:#9bb0ce;line-height:1.65}.warning{margin:24px 0;padding:15px 17px;border:1px solid #876a32;background:#382d17;border-radius:12px;color:#f6d99d;line-height:1.6}.panel{background:#0d1d35;border:1px solid #233c5d;border-radius:18px;padding:22px;margin-top:20px}.panel h2{margin:0 0 8px;font-size:19px}.field{display:flex;gap:10px;margin-top:18px}.field input{min-width:0;flex:1;background:#07142b;border:1px solid #345173;color:white;border-radius:10px;padding:14px;font:inherit}.field button{background:#8ce6c1;color:#08231c;border:0;border-radius:10px;padding:0 18px;font-weight:800;cursor:pointer}.field button:disabled{opacity:.55;cursor:wait}.status{min-height:26px;margin-top:14px;color:#a9bed9}.result{display:none;margin-top:20px}.result.visible{display:block}.balance{font-size:clamp(32px,7vw,48px);font-weight:800;margin:8px 0}.address{overflow-wrap:anywhere;color:#9cb3d1;font-size:13px}.list{display:grid;gap:10px;margin-top:14px}.tx{padding:13px;background:#09172b;border:1px solid #203955;border-radius:10px;overflow-wrap:anywhere}.tx small{display:block;color:#9bb0ce;margin-top:6px}.foot{margin-top:24px;color:#8095b3;font-size:12px;line-height:1.6}@media(max-width:600px){.field{flex-direction:column}.field button{padding:14px}.top{align-items:flex-start}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">tiko<b>wallet</b></div><a href="index.html">← Demo ana sayfa</a></header>
+<section class="hero"><span class="tag">SOLANA DEVNET · SALT OKUNUR</span><h1>Gerçek test ağı verisini görüntüle.</h1><p class="muted">Bu sayfa Solana Devnet RPC ağına bağlanır. Yalnızca herkese açık adresin SOL test bakiyesini ve son işlem imzalarını okur.</p></section>
+<div class="warning"><strong>Güvenlik sınırı:</strong> Yalnızca herkese açık cüzdan adresi gir. Seed phrase, özel anahtar, parola veya kurtarma kelimesi istemiyoruz. Bu sürüm işlem imzalamaz, transfer yapmaz ve gerçek para kullanmaz.</div>
+<section class="panel"><h2>Solana Devnet hesabı</h2><p class="muted">Devnet üzerinde mevcut bir test adresini kullanabilirsin.</p><form id="lookup-form"><div class="field"><input id="public-address" name="public-address" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="Solana açık adresi" aria-label="Solana açık adresi" required><button id="lookup-button" type="submit">Devnet'te sorgula</button></div></form><p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="result" class="result"><div class="tag">DEVNET TEST BAKİYESİ</div><div class="balance"><span id="balance">0</span> SOL</div><div id="lamports" class="muted"></div><p id="result-address" class="address"></p><h2 style="margin-top:26px">Son işlem imzaları</h2><div id="transactions" class="list"></div></div></section>
+<p class="foot">Veri kaynağı: Solana Devnet RPC. Devnet varlıkları test amaçlıdır ve gerçek piyasa değeri yoktur. Bu ekran bir saklama hizmeti veya güvenli anahtar kasası değildir.</p>
+</main><script type="module" src="src/devnet/solana-devnet-ui.mjs"></script></body></html>

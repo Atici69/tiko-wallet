@@ -1,13 +1,11 @@
-name: Tiko Wallet demo checks
-
+name: Tiko Wallet UI checks and source ZIP
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/token-campaign-foundation, release/audit-hardening-2026-12-01, feature/solana-devnet-readonly-2026-12-01, feature/tiko-fan-studio-prototype-2026-12-01, feature/tiko-community-hub-2026-12-01 ]
   pull_request:
     branches: [ main ]
-
 jobs:
-  test:
+  test-and-package:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -16,5 +14,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Run demo safety and UI checks
+      - name: Run demo safety, UI and link-integrity checks (Node.js 20, link and delivery)
         run: npm test
+      - name: Package source preview
+        run: |
+          zip -r tiko-wallet-source-preview.zip . -x ".git/*" ".github/*" "admin.html" "tests/*" "tiko-wallet-source-preview.zip"
+          if unzip -l tiko-wallet-source-preview.zip | grep -qE "[[:space:]]admin\\.html$"; then echo "Admin prototype must not be included in the public preview ZIP"; exit 1; fi
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiko-wallet-source-preview
+          path: tiko-wallet-source-preview.zip
+          if-no-files-found: error
+          retention-days: 14
