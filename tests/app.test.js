@@ -51,3 +51,19 @@ test("mobile navigation exposes every page, including demo flows and settings", 
   }
   assert.doesNotMatch(css, /data-page="receive"[^}]*display:\s*none|data-page="send"[^}]*display:\s*none/);
 });
+
+test("asset detail page includes clearly labeled demo chart and portfolio metrics", () => {
+  assert.match(html, /id="page-detail"/);
+  assert.match(html, /ÖRNEK GRAFİK/);
+  assert.match(html, /Canlı piyasa verisi değildir/);
+  assert.match(html, /id="detail-share"/);
+});
+test("asset cards open details and timeframe controls only change demo labels", () => {
+  assert.match(js, /data-asset-detail/);
+  assert.match(js, /function openAssetDetail/);
+  assert.match(js, /Son 1 hafta/);
+  assert.doesNotMatch(js, /fetch\s*\(|WebSocket|ethereum\.request/);
+});
+test("asset detail layout adapts to mobile", () => {
+  assert.match(css, /\.detail-stats\{grid-template-columns:1fr/);
+});
