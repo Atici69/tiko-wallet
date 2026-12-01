@@ -11,7 +11,7 @@ Bu dal, Tiko Wallet arayüz prototipini ve Tiko Fan ürün alanını içerir.
 `index.html`, `tiko-fan.html` ve `admin.html` dosyalarını modern bir tarayıcıda açın. PWA kurulum/çevrimdışı kabuk özellikleri HTTPS veya localhost gerektirir.
 
 ## Android / APK durumu
-Bu kaynak paketi Android APK değildir. PWA manifesti ve service worker içerir; destekleyen Android tarayıcılarında ana ekrana eklenebilir. İmzalı APK için Capacitor/Android projesi, Android SDK ve Gradle derlemesi, uygulama kimliği, güvenli imzalama anahtarı ve gerçek cihaz testleri gerekir. Bu depoda derlenmiş veya imzalanmış APK bulunmaz; APK tamamlandı olarak değerlendirilmemelidir.
+Bu kaynak paketi şu anda bir Android APK değildir. PWA manifesti ve service worker içerir; destekleyen Android tarayıcılarında ana ekrana eklenebilir. İmzalı APK için Capacitor/Android projesi, Android SDK ve Gradle derlemesi, uygulama kimliği, güvenli imzalama anahtarı ve gerçek cihaz testleri gerekir. Bu depoda derlenmiş veya imzalanmış APK bulunmaz; APK tamamlandı olarak değerlendirilmemelidir.
 
 ## Güvenlik durumu — kritik
 - `admin.html` kimlik doğrulama, sunucu oturumu, MFA veya rol/yetki denetimi uygulamaz. İnternete açık sunucuya yüklemeyin.
