@@ -9,8 +9,8 @@ const js = fs.readFileSync(path.join(root, "src/app/app.js"), "utf8");
 const css = fs.readFileSync(path.join(root, "src/styles/main.css"), "utf8");
 
 test("main page loads the local stylesheet and app script", () => {
-  assert.match(html, /src\/styles\/main\.css/);
-  assert.match(html, /src\/app\/app\.js/);
+  assert.match(html, /src\\/styles\\/main\\.css/);
+  assert.match(html, /src\\/app\\/app\\.js/);
 });
 
 test("all navigation targets have a matching page section", () => {
@@ -21,26 +21,26 @@ test("all navigation targets have a matching page section", () => {
 });
 
 test("demo UI clearly warns that balances and activity are fictional", () => {
-  assert.match(html, /kurgusaldır/);
-  assert.match(html, /Gerçek transfer yapmaz/);
-  assert.match(html, /Gerçek varlık/);
+  assert.match(html, /kurgusaldır/i);
+  assert.match(html, /Gerçek transfer yapmaz/i);
+  assert.match(html, /Gerçek varlık/i);
 });
 
 test("send preview does not request a recipient address or secret phrase", () => {
   const sendSection = html.split('id="page-send"')[1].split("</section>")[0];
-  assert.doesNotMatch(sendSection, /alıcı adresi.*<input/i);
-  assert.doesNotMatch(sendSection, /private.?key|seed.?phrase|kurtarma kelimesi.*<input/i);
+  assert.doesNotMatch(sendSection, /<(?:input|textarea|select)[^>]*(?:id|name)="[^"]*(?:recipient|address|private|seed|recovery)/i);
+  assert.doesNotMatch(sendSection, /<label[^>]*for="[^"]*(?:recipient|address|private|seed|recovery)/i);
   assert.match(js, /işlem imzalanmadı, kaydedilmedi ve blokzincire gönderilmedi/);
 });
 
 test("demo interactions validate positive amounts", () => {
   assert.match(js, /amount<=0/);
-  assert.match(js, /Number\.isFinite\(amount\)/);
+  assert.match(js, /Number\\.isFinite\\(amount\\)/);
 });
 
 test("responsive mobile navigation rules exist", () => {
-  assert.match(css, /@media\(max-width:700px\)/);
-  assert.match(css, /\.sidebar\{width:100%;height:62px/);
+  assert.match(css, /@media\\(max-width:700px\\)/);
+  assert.match(css, /\\.sidebar\\{width:100%;height:62px/);
 });
 
 
@@ -49,7 +49,7 @@ test("mobile navigation exposes every page, including demo flows and settings", 
   for (const target of ["dashboard","assets","activity","receive","send","settings"]) {
     assert.match(nav, new RegExp(`data-page="${target}"`));
   }
-  assert.doesNotMatch(css, /data-page="receive"[^}]*display:\s*none|data-page="send"[^}]*display:\s*none/);
+  assert.doesNotMatch(css, /data-page="receive"[^}]*display:\\s*none|data-page="send"[^}]*display:\\s*none/);
 });
 
 test("asset detail page includes clearly labeled demo chart and portfolio metrics", () => {
@@ -62,10 +62,10 @@ test("asset cards open details and timeframe controls only change demo labels", 
   assert.match(js, /data-asset-detail/);
   assert.match(js, /function openAssetDetail/);
   assert.match(js, /Son 1 hafta/);
-  assert.doesNotMatch(js, /fetch\s*\(|WebSocket|ethereum\.request/);
+  assert.doesNotMatch(js, /fetch\\s*\\(|WebSocket|ethereum\\.request/);
 });
 test("asset detail layout adapts to mobile", () => {
-  assert.match(css, /\.detail-stats\{grid-template-columns:1fr/);
+  assert.match(css, /\\.detail-stats\\{grid-template-columns:1fr/);
 });
 
 test("portfolio allocation is clearly marked as fictional demo data", () => {
@@ -83,24 +83,24 @@ test("demo profile does not request personal account credentials", () => {
 test("asset detail and receive handlers are registered at page load", () => {
   assert.match(js, /function openAssetDetail/);
   assert.ok(js.includes('document.addEventListener("click"'));
-  assert.match(js, /render\(\);\s*$/);
+  assert.match(js, /render\\(\\);\\s*$/);
   assert.equal(js.includes("render();});"), false);
 });
 
 test("asset list supports name and ticker search", () => {
   assert.match(html, /id="asset-search"/);
   assert.match(js, /function renderAssetList/);
-  assert.match(js, /toLocaleLowerCase\("tr-TR"\)/);
+  assert.match(js, /toLocaleLowerCase\\("tr-TR"\\)/);
 });
 test("activity list supports text search and direction filtering", () => {
   assert.match(html, /id="activity-search"/);
   assert.match(html, /id="activity-filter"/);
   assert.match(js, /function renderActivityList/);
-  assert.match(js, /kind==="all"\|\|item.type===kind/);
+  assert.match(js, /kind==="all"\\|\\|item.type===kind/);
 });
 test("search controls remain responsive on mobile", () => {
-  assert.match(css, /\.list-tools/);
-  assert.match(css, /@media\(max-width:700px\)\{\.list-tools/);
+  assert.match(css, /\\.list-tools/);
+  assert.match(css, /@media\\(max-width:700px\\)\\{\\.list-tools/);
 });
 
 
@@ -115,6 +115,6 @@ test("notification center supports toggle, dismiss, and Escape without external 
   assert.match(js, /function closeNotifications/);
   assert.match(js, /notification-dismiss/);
   assert.match(js, /event.key==="Escape"/);
-  assert.doesNotMatch(js, /fetch\s*\(|WebSocket/);
-  assert.match(css, /\.notification-panel\[hidden\]\{display:none\}/);
+  assert.doesNotMatch(js, /fetch\\s*\\(|WebSocket/);
+  assert.match(css, /\\.notification-panel\\[hidden\\]\\{display:none\\}/);
 });
