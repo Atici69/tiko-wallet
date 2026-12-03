@@ -1,1 +1,235 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiko Wallet</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar" id="topbar">
+        <button class="brand" id="brandHome" title="Ana ekran">
+          <img src="icons/icon32.png" alt="" />
+          <span>Tiko</span>
+        </button>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="refreshBtn" title="Yenile">↻</button>
+          <button class="icon-btn" id="lockBtn" title="Kilitle">⏻</button>
+        </div>
+      </header>
+
+      <main id="screens">
+        <!-- 1. Karşılama -->
+        <section class="screen" id="screen-onboarding">
+          <div class="hero">
+            <img class="hero-logo" src="icons/icon128.png" alt="Tiko Wallet" />
+            <h1>Tiko Wallet</h1>
+            <p class="muted">Solana ve EVM ağları için tarayıcı cüzdanı. Anahtarlarınız yalnızca bu cihazda, şifreli olarak durur.</p>
+          </div>
+          <button class="btn primary" id="startCreate">Yeni cüzdan oluştur</button>
+          <button class="btn ghost" id="startImport">Kurtarma cümlesiyle geri yükle</button>
+          <p class="fine">Devam ederek kurtarma cümlenizin tek yedek olduğunu kabul etmiş olursunuz.</p>
+        </section>
+
+        <!-- 2. Yeni cüzdan -->
+        <section class="screen hidden" id="screen-create">
+          <button class="back" data-back="onboarding">← Geri</button>
+          <h2>Şifre belirle</h2>
+          <p class="muted">Bu şifre eklentiyi her açtığınızda sorulur. Kurtarma cümleniz bu şifreyle şifrelenir.</p>
+          <form id="createForm" class="stack">
+            <label>Şifre <input type="password" id="createPassword" autocomplete="new-password" placeholder="En az 8 karakter" /></label>
+            <label>Şifre (tekrar) <input type="password" id="createPassword2" autocomplete="new-password" /></label>
+            <p class="error hidden" id="createError"></p>
+            <button class="btn primary" type="submit" id="createBtn">Cüzdanı oluştur</button>
+          </form>
+        </section>
+
+        <!-- 3. Kurtarma cümlesi -->
+        <section class="screen hidden" id="screen-backup">
+          <h2>Kurtarma cümleniz</h2>
+          <p class="muted">Bu 12 kelimeyi kâğıda yazıp güvenli bir yerde saklayın. Cüzdanı başka bir cihazda geri yüklemenin tek yolu budur.</p>
+          <ol class="words" id="backupWords"></ol>
+          <button class="btn ghost small" id="copyWords">Kopyala</button>
+          <label class="check"><input type="checkbox" id="backupDone" /> Kelimeleri kaydettim, güvenli bir yerde.</label>
+          <button class="btn primary" id="backupContinue" disabled>Devam</button>
+        </section>
+
+        <!-- 4. İçe aktarma -->
+        <section class="screen hidden" id="screen-import">
+          <button class="back" data-back="onboarding">← Geri</button>
+          <h2>Kurtarma cümlesi</h2>
+          <p class="muted">12 veya 24 kelimeyi sırayla girin. Cüzdan bu cihazda yeniden kurulacak.</p>
+          <form id="importForm" class="stack">
+            <label>Cümle <textarea id="importMnemonic" rows="4" placeholder="kelime kelime…" spellcheck="false"></textarea></label>
+            <label>Şifre <input type="password" id="importPassword" autocomplete="new-password" placeholder="En az 8 karakter" /></label>
+            <label>Şifre (tekrar) <input type="password" id="importPassword2" autocomplete="new-password" /></label>
+            <p class="error hidden" id="importError"></p>
+            <button class="btn primary" type="submit" id="importBtn">Geri yükle</button>
+          </form>
+        </section>
+
+        <!-- 5. Kilit -->
+        <section class="screen hidden" id="screen-locked">
+          <div class="hero small">
+            <img class="hero-logo" src="icons/icon128.png" alt="" />
+            <h2>Cüzdan kilitli</h2>
+            <p class="muted">Devam etmek için şifrenizi girin.</p>
+          </div>
+          <form id="unlockForm" class="stack">
+            <label>Şifre <input type="password" id="unlockPassword" autocomplete="current-password" /></label>
+            <p class="error hidden" id="unlockError"></p>
+            <button class="btn primary" type="submit">Aç</button>
+          </form>
+          <button class="link-btn" id="lockedImport">Cüzdanı sıfırla ve geri yükle</button>
+        </section>
+
+        <!-- 6. Ana ekran -->
+        <section class="screen hidden" id="screen-main">
+          <div class="chain-row">
+            <select id="chainSelect" aria-label="Ağ"></select>
+            <span class="badge" id="chainBadge">Solana</span>
+          </div>
+
+          <div class="balance-card">
+            <span class="muted" id="balanceChain">Solana</span>
+            <div class="balance">
+              <strong id="balanceAmount">—</strong>
+              <span id="balanceSymbol">SOL</span>
+            </div>
+            <div class="balance-foot">
+              <button class="address-chip" id="addressChip" title="Adresi kopyala">
+                <span id="addressText">—</span> ⧉
+              </button>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="action" id="goSend"><span class="action-ico">↑</span>Gönder</button>
+            <button class="action" id="goReceive"><span class="action-ico">↓</span>Al</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span>Adresler</span>
+              <button class="link-btn" id="openSites">Bağlı siteler <span id="sitesCount">0</span></button>
+            </div>
+            <div class="addr-row">
+              <span class="tag">SOL</span>
+              <code id="addressSol">—</code>
+              <button class="copy" data-copy="addressSol">⧉</button>
+            </div>
+            <div class="addr-row">
+              <span class="tag">EVM</span>
+              <code id="addressEvm">—</code>
+              <button class="copy" data-copy="addressEvm">⧉</button>
+            </div>
+          </div>
+
+          <div class="main-foot">
+            <button class="link-btn" id="openSettings">Ayarlar</button>
+            <button class="link-btn" id="openWc">Telefon cüzdanı (QR)</button>
+            <span class="muted" id="versionText"></span>
+          </div>
+        </section>
+
+        <!-- 7. Gönder -->
+        <section class="screen hidden" id="screen-send">
+          <button class="back" data-back="main">← Geri</button>
+          <h2>Gönder</h2>
+          <p class="muted" id="sendChainLabel">Solana</p>
+          <form id="sendForm" class="stack">
+            <label>Alıcı adresi <input id="sendTo" spellcheck="false" autocomplete="off" placeholder="Adres" /></label>
+            <label>Miktar <input id="sendAmount" inputmode="decimal" autocomplete="off" placeholder="0,00" /></label>
+            <p class="hint" id="sendAvailable"></p>
+            <p class="error hidden" id="sendError"></p>
+            <button class="btn primary" type="submit" id="sendBtn">Gönder</button>
+          </form>
+          <div class="result hidden" id="sendResult">
+            <p class="ok-label">İşlem gönderildi</p>
+            <code id="sendHash"></code>
+            <button class="btn ghost small" id="sendExplorer">Blok gezgininde aç</button>
+            <button class="btn ghost small" id="sendNew">Yeni gönderim</button>
+          </div>
+        </section>
+
+        <!-- 8. Al -->
+        <section class="screen hidden" id="screen-receive">
+          <button class="back" data-back="main">← Geri</button>
+          <h2>Adresiniz</h2>
+          <p class="muted" id="receiveChainLabel"></p>
+          <div class="receive-box">
+            <code id="receiveAddress"></code>
+          </div>
+          <button class="btn primary" id="receiveCopy">Adresi kopyala</button>
+          <p class="fine">Yalnızca <span id="receiveChainName"></span> ağından gönderim yapın; farklı ağdan gelen varlıklar kaybolabilir.</p>
+        </section>
+
+        <!-- 9. Bağlı siteler -->
+        <section class="screen hidden" id="screen-sites">
+          <button class="back" data-back="main">← Geri</button>
+          <h2>Bağlı siteler</h2>
+          <p class="muted">Bu siteler adreslerinizi görebiliyor. İstediğiniz zaman bağlantıyı kesebilirsiniz.</p>
+          <div id="sitesList" class="sites"></div>
+          <p class="muted hidden" id="sitesEmpty">Henüz bağlı site yok.</p>
+        </section>
+
+        <!-- 9b. WalletConnect -->
+        <section class="screen hidden" id="screen-wc">
+          <button class="back" data-back="main">← Geri</button>
+          <h2>Telefon cüzdanına bağlan</h2>
+          <p class="muted">Telefonunuzdaki WalletConnect destekli bir cüzdanla (MetaMask Mobile, Trust, Rainbow vb.) QR kodu tarayın.</p>
+          <div class="card">
+            <div id="wcStatus" class="muted">Bağlı değil.</div>
+            <div id="wcQrWrap" class="hidden" style="text-align:center;margin:12px 0">
+              <img id="wcQr" alt="QR" style="width:260px;height:260px;border-radius:8px;background:#fff;padding:8px" />
+              <p class="fine" id="wcUri"></p>
+            </div>
+            <div class="stack" style="margin-top:12px">
+              <button class="btn primary" id="wcConnectBtn">QR oluştur ve bağlan</button>
+              <button class="btn ghost small hidden" id="wcDisconnectBtn">Bağlantıyı kes</button>
+            </div>
+            <div id="wcSessions" class="sites" style="margin-top:12px"></div>
+          </div>
+          <div class="card">
+            <h3>Project ID</h3>
+            <p class="muted">WalletConnect Cloud'dan aldığınız proje kimliği. Boş bırakırsanız demo kimlik kullanılır.</p>
+            <form id="wcProjectForm" class="stack">
+              <input id="wcProjectId" placeholder="b56e18d47c72ab683b10814fe9495694" autocomplete="off" />
+              <button class="btn ghost small" type="submit">Kaydet</button>
+            </form>
+          </div>
+        </section>
+
+      <!-- 10. Ayarlar -->
+        <section class="screen hidden" id="screen-settings">
+          <button class="back" data-back="main">← Geri</button>
+          <h2>Ayarlar</h2>
+          <div class="card">
+            <h3>Kurtarma cümlesi</h3>
+            <p class="muted">Şifrenizi girin; 12 kelime gösterilecek. Ekranı kimse görmemeli.</p>
+            <form id="revealForm" class="stack">
+              <input type="password" id="revealPassword" placeholder="Şifre" autocomplete="current-password" />
+              <p class="error hidden" id="revealError"></p>
+              <button class="btn ghost small" type="submit">Cümleyi göster</button>
+            </form>
+            <ol class="words compact hidden" id="revealWords"></ol>
+          </div>
+
+          <div class="card danger">
+            <h3>Cüzdanı sil</h3>
+            <p class="muted">Bu cihazdaki şifreli kasa silinir. Kurtarma cümleniz yoksa fonlar geri alınamaz.</p>
+            <form id="deleteForm" class="stack">
+              <input type="password" id="deletePassword" placeholder="Şifre" autocomplete="current-password" />
+              <p class="error hidden" id="deleteError"></p>
+              <button class="btn danger small" type="submit" id="deleteBtn">Bu cihazdan sil</button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <div class="toast hidden" id="toast"></div>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

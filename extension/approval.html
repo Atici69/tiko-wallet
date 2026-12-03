@@ -1,1 +1,57 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiko Wallet — Onay</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="approval.css" />
+  </head>
+  <body class="approval-body">
+    <div class="approval">
+      <header class="approval-head">
+        <img src="icons/icon32.png" alt="" />
+        <div>
+          <strong>Tiko Wallet</strong>
+          <span id="siteLabel" class="muted">—</span>
+        </div>
+      </header>
+
+      <div id="loading" class="center muted">Yükleniyor…</div>
+
+      <div id="expired" class="center hidden">
+        <h2>İstek bulunamadı</h2>
+        <p class="muted">Bu onay isteği sona ermiş. Siteye dönüp tekrar deneyin.</p>
+        <button class="btn ghost" id="closeExpired">Kapat</button>
+      </div>
+
+      <div id="content" class="hidden">
+        <h1 id="title">Onay</h1>
+        <p class="muted" id="description"></p>
+
+        <div id="detailBlock" class="detail hidden"></div>
+
+        <div id="accountsBlock" class="detail hidden">
+          <div class="detail-label">Paylaşılacak adresler</div>
+          <div id="accountsList" class="accounts"></div>
+        </div>
+
+        <div class="lock-panel hidden" id="lockPanel">
+          <p class="muted">Cüzdan kilitli. Onaylamak için şifrenizi girin.</p>
+          <form id="unlockForm" class="stack">
+            <input type="password" id="unlockPassword" placeholder="Şifre" autocomplete="current-password" />
+            <p class="error hidden" id="unlockError"></p>
+            <button class="btn ghost small" type="submit">Kilidi aç</button>
+          </form>
+        </div>
+
+        <div class="approval-actions">
+          <button class="btn ghost" id="rejectBtn">Reddet</button>
+          <button class="btn primary" id="approveBtn">Onayla</button>
+        </div>
+        <p class="fine">Onaylamadan önce site adresini ve işlem ayrıntılarını kontrol edin.</p>
+      </div>
+    </div>
+    <script type="module" src="approval.js"></script>
+  </body>
+</html>
