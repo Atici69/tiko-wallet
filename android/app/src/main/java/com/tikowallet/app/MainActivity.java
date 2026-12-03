@@ -46,7 +46,8 @@ public class MainActivity extends FragmentActivity {
         settings.setDomStorageEnabled(true);
         settings.setDatabaseEnabled(true);
         settings.setAllowFileAccess(false);
-        settings.setAllowContentAccess(false);
+        // Galeriden secilen fotograf content:// adresiyle gelir; WebView bu adresi okuyabilmelidir.
+        settings.setAllowContentAccess(true);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
 
@@ -75,7 +76,7 @@ public class MainActivity extends FragmentActivity {
                     || "data".equals(uri.getScheme()) || "blob".equals(uri.getScheme())) {
                 return false;
             }
-            // X, Telegram, WhatsApp ve diğer dış baglantilar telefonda kendi uygulamasinda acilsin.
+            // X, Telegram, WhatsApp ve diger dis baglantilar telefonda kendi uygulamasinda acilsin.
             openExternalUrl(uri.toString());
             return true;
         }
@@ -95,8 +96,17 @@ public class MainActivity extends FragmentActivity {
                 startActivityForResult(intent, FILE_CHOOSER_REQUEST);
                 return true;
             } catch (Exception e) {
-                filePathCallback = null;
-                return false;
+                // createIntent bazi cihazlarda bos doner; galeriden fotograf secmeye dus.
+                try {
+                    Intent fallback = new Intent(Intent.ACTION_GET_CONTENT);
+                    fallback.addCategory(Intent.CATEGORY_OPENABLE);
+                    fallback.setType("image/*");
+                    startActivityForResult(fallback, FILE_CHOOSER_REQUEST);
+                    return true;
+                } catch (Exception inner) {
+                    filePathCallback = null;
+                    return false;
+                }
             }
         }
     }
