@@ -1,0 +1,27 @@
+name: Restore vendor bundles
+on:
+  push:
+    paths:
+      - '.github/workflows/restore-vendor.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, verify and commit
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/secp256k1.mjs "https://tmpfiles.org/dl/1796395636.8332cc09f55d42e4/wcAb9w8XFaeH/secp256k1.mjs"
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/sha3.mjs "https://tmpfiles.org/dl/1796395636.02bf50e9cd6c350b/weAU918gFFfg/sha3.mjs"
+          echo "fc31670bb1820f751411833e44b6c3d93c611a5be22d6e1780e5776d9813b302  /tmp/secp256k1.mjs" | sha256sum -c -
+          echo "e274ea905accb2481dab3cbb4e8bb61c86747deb638d208b3dd92ca54851b323  /tmp/sha3.mjs" | sha256sum -c -
+          cp /tmp/secp256k1.mjs extension/vendor/secp256k1.mjs
+          cp /tmp/sha3.mjs extension/vendor/sha3.mjs
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add extension/vendor/secp256k1.mjs extension/vendor/sha3.mjs
+          git commit -m "fix: restore corrupted vendor bundles (secp256k1, sha3)"
+          git push
