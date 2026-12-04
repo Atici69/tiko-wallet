@@ -5,6 +5,7 @@ import DICT_B from './dict-b.js';
 import DICT_C from './dict-c.js';
 import DICT_D from './dict-d.js';
 import DICT_ZH from './dict-zh.js';
+import DICT_APP from './dict-app.js';
 
 export const LANGS = [
   { code: 'tr', label: 'Türkçe', dir: 'ltr' },
@@ -16,7 +17,7 @@ export const LANGS = [
   { code: 'zh', label: '中文', dir: 'ltr' }
 ];
 const CODES = LANGS.map((l) => l.code);
-const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D);
+const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D, DICT_APP);
 const STORE_KEY = 'tiko.lang';
 
 function detectLang() {
@@ -41,12 +42,15 @@ export function t(text) {
   const src = String(text);
   if (lang === 'tr') return src;
   const key = src.trim();
-  if (lang === 'zh' && DICT_ZH[key]) {
-    const lead = src.match(/^\s*/)[0];
-    const trail = src.match(/\s*$/)[0];
-    return lead + DICT_ZH[key] + trail;
-  }
   const entry = DICT[key];
+  if (lang === 'zh') {
+    const zh = DICT_ZH[key] || (entry && entry.zh);
+    if (zh) {
+      const lead = src.match(/^\s*/)[0];
+      const trail = src.match(/\s*$/)[0];
+      return lead + zh + trail;
+    }
+  }
   if (entry && entry[lang]) {
     const lead = src.match(/^\s*/)[0];
     const trail = src.match(/\s*$/)[0];
@@ -97,6 +101,35 @@ function translateDynamic(s) {
   if (m) {
     const n = m[1];
     return { en: `${n} seconds`, de: `${n} Sekunden`, fr: `${n} secondes`, ar: `${n} ثانية`, hi: `${n} सेकंड`, zh: `${n} 秒` }[lang];
+  }
+  m = s.match(/^(\d[\d.,]*)\s*varlık$/);
+  if (m) {
+    const n = m[1];
+    return { en: `${n} assets`, de: `${n} Werte`, fr: `${n} actifs`, ar: `${n} أصلًا`, hi: `${n} संपत्तियाँ`, zh: `${n} 个资产` }[lang];
+  }
+  m = s.match(/^(\d[\d.,]*)\s*kayıt$/);
+  if (m) {
+    const n = m[1];
+    return { en: `${n} records`, de: `${n} Einträge`, fr: `${n} entrées`, ar: `${n} سجل`, hi: `${n} रिकॉर्ड`, zh: `${n} 条记录` }[lang];
+  }
+  m = s.match(/^(\S.*?)\s·\s*(\d+)\s*gün$/);
+  if (m) {
+    const who = m[1], n = m[2];
+    const u = { en: 'd', de: 'T.', fr: 'j', ar: 'ي', hi: 'दिन', zh: '天' }[lang];
+    return `${who} · ${n}${u === 'दिन' || u === '天' ? ' ' : ''}${u}`;
+  }
+  m = s.match(/^(\S.*?)\s·\s*tetiklendi$/);
+  if (m) {
+    return `${m[1]} · ` + { en: 'triggered', de: 'ausgelöst', fr: 'déclenché', ar: 'تم التنشيط', hi: 'ट्रिगर हुआ', zh: '已触发' }[lang];
+  }
+  m = s.match(/^(\S.*?)\s·\s*topluluk üyesi$/);
+  if (m) {
+    return `${m[1]} · ` + { en: 'community member', de: 'Community-Mitglied', fr: 'membre de la communauté', ar: 'عضو المجتمع', hi: 'समुदाय सदस्य', zh: '社区成员' }[lang];
+  }
+  m = s.match(/^Gönderilecek varlık · ([\d.,]+) SOL var$/);
+  if (m) {
+    const n = m[1];
+    return { en: `Sending asset · ${n} SOL available`, de: `Zu sendender Wert · ${n} SOL vorhanden`, fr: `Actif à envoyer · ${n} SOL disponibles`, ar: `الأصل المرسل · ${n} SOL متاحة`, hi: `भेजी जाने वाली संपत्ति · ${n} SOL उपलब्ध`, zh: `将发送的资产 · 可用 ${n} SOL` }[lang];
   }
   m = s.match(/^(\d[\d.,]*)\s*kelime\s*kaldı$/);
   if (m) {
