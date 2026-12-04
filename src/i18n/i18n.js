@@ -6,6 +6,7 @@ import DICT_C from './dict-c.js';
 import DICT_D from './dict-d.js';
 import DICT_ZH from './dict-zh.js';
 import DICT_APP from './dict-app.js';
+import DICT_APP2 from './dict-app2.js';
 
 export const LANGS = [
   { code: 'tr', label: 'Türkçe', dir: 'ltr' },
@@ -17,7 +18,7 @@ export const LANGS = [
   { code: 'zh', label: '中文', dir: 'ltr' }
 ];
 const CODES = LANGS.map((l) => l.code);
-const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D, DICT_APP);
+const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D, DICT_APP, DICT_APP2);
 const STORE_KEY = 'tiko.lang';
 
 function detectLang() {
@@ -146,10 +147,124 @@ function translateDynamic(s) {
     const n = m[1];
     return { en: `${n} words left`, de: `${n} Wörter übrig`, fr: `${n} mots restants`, ar: `بقي ${n} كلمة`, hi: `${n} शब्द शेष`, zh: `还剩 ${n} 个单词` }[lang];
   }
+  // "Miktar (SOL)" gibi birim etiketleri
+  m = s.match(/^Miktar \((.+)\)$/);
+  if (m) {
+    return { en: `Amount (${m[1]})`, de: `Menge (${m[1]})`, fr: `Montant (${m[1]})`, ar: `المبلغ (${m[1]})`, hi: `मात्रा (${m[1]})`, zh: `数量（${m[1]}）` }[lang];
+  }
+  // Sayaçlar: "Üyeler (12)", "Paylaşımlar (3)", "Kullanıcılar (5)"
+  m = s.match(/^(Üyeler|Paylaşımlar|Kullanıcılar|Beğeniler) \((\d+)\)$/);
+  if (m) {
+    const label = { 'Üyeler': { en: 'Members', de: 'Mitglieder', fr: 'Membres', ar: 'الأعضاء', hi: 'सदस्य', zh: '成员' },
+      'Paylaşımlar': { en: 'Posts', de: 'Beiträge', fr: 'Publications', ar: 'المنشورات', hi: 'पोस्ट', zh: '帖子' },
+      'Kullanıcılar': { en: 'Users', de: 'Benutzer', fr: 'Utilisateurs', ar: 'المستخدمون', hi: 'उपयोगकर्ता', zh: '用户' },
+      'Beğeniler': { en: 'Likes', de: 'Likes', fr: "J'aime", ar: 'الإعجابات', hi: 'पसंद', zh: '点赞数' } }[m[1]][lang];
+    return lang === 'zh' ? `${label}（${m[2]}）` : `${label} (${m[2]})`;
+  }
+  // Sheet başlıkları: "Gönder · BTC", "Al · ETH", "Sat · SOL"
+  m = s.match(/^(Gönder|Al|Sat) · (.+)$/);
+  if (m) {
+    const verb = { 'Gönder': { en: 'Send', de: 'Senden', fr: 'Envoyer', ar: 'إرسال', hi: 'भेजें', zh: '发送' },
+      'Al': { en: 'Buy', de: 'Kaufen', fr: 'Acheter', ar: 'شراء', hi: 'खरीदें', zh: '买入' },
+      'Sat': { en: 'Sell', de: 'Verkaufen', fr: 'Vendre', ar: 'بيع', hi: 'बेचें', zh: '卖出' } }[m[1]][lang];
+    return `${verb} · ${m[2]}`;
+  }
+  // "Gönderilecek varlık · 1.5 SOL var"
+  m = s.match(/^Gönderilecek varlık · ([\d.,]+) (\S+) var$/);
+  if (m) {
+    return { en: `Sending asset · ${m[1]} ${m[2]} available`, de: `Zu sendender Wert · ${m[1]} ${m[2]} vorhanden`, fr: `Actif à envoyer · ${m[1]} ${m[2]} disponibles`, ar: `الأصل المرسل · ${m[1]} ${m[2]} متاحة`, hi: `भेजी जाने वाली संपत्ति · ${m[1]} ${m[2]} उपलब्ध`, zh: `将发送的资产 · 可用 ${m[1]} ${m[2]}` }[lang];
+  }
+  // "Mevcut: 1.5 SOL. İşlem ücreti ~0.000005 SOL."
+  m = s.match(/^Mevcut: (.+?)\. (Gaz ücreti ağdan alınır\.|İşlem ücreti ~0\.000005 SOL\.)$/);
+  if (m) {
+    const head = { en: 'Available', de: 'Verfügbar', fr: 'Disponible', ar: 'المتاح', hi: 'उपलब्ध', zh: '可用' }[lang];
+    return `${head}: ${m[1]}. ${t(m[2])}`;
+  }
+  // "Kullanılabilir: 1.5 SOL · Rota: Jupiter · Solana"
+  m = s.match(/^Kullanılabilir: (.+?) · Rota: (.+)$/);
+  if (m) {
+    const head = { en: 'Available', de: 'Verfügbar', fr: 'Disponible', ar: 'المتاح', hi: 'उपलब्ध', zh: '可用' }[lang];
+    const route = { en: 'Route', de: 'Route', fr: 'Itinéraire', ar: 'المسار', hi: 'रूट', zh: '路径' }[lang];
+    return `${head}: ${m[1]} · ${route}: ${m[2]}`;
+  }
+  // "Mevcut mSOL: 1.5. İşlem ücreti ~0.000005 SOL."
+  m = s.match(/^Mevcut mSOL: (.+?)\. İşlem ücreti ~0\.000005 SOL\.$/);
+  if (m) {
+    const head = { en: 'Current mSOL', de: 'Aktuelles mSOL', fr: 'mSOL actuel', ar: 'mSOL الحالي', hi: 'मौजूदा mSOL', zh: '当前 mSOL' }[lang];
+    return `${head}: ${m[1]}. ${t('İşlem ücreti ~0.000005 SOL.')}`;
+  }
+  // "Topluluğa katıldın, Ali"
+  m = s.match(/^Topluluğa katıldın, (.+)$/);
+  if (m) {
+    return { en: `You joined the community, ${m[1]}`, de: `Du bist der Community beigetreten, ${m[1]}`, fr: `Vous avez rejoint la communauté, ${m[1]}`, ar: `انضممت إلى المجتمع، ${m[1]}`, hi: `आप समुदाय से जुड़ गए, ${m[1]}`, zh: `你已加入社区，${m[1]}` }[lang];
+  }
+  // "BTC için alarm kuruldu."
+  m = s.match(/^(.+) için alarm kuruldu\.$/);
+  if (m) {
+    return { en: `Price alert set for ${m[1]}.`, de: `Preisalarm für ${m[1]} eingerichtet.`, fr: `Alerte de prix définie pour ${m[1]}.`, ar: `تم ضبط تنبيه سعر لـ ${m[1]}.`, hi: `${m[1]} के लिए मूल्य अलर्ट सेट हुआ।`, zh: `已为 ${m[1]} 设置价格提醒。` }[lang];
+  }
+  // "Ali yayınlandı — karttan X, Telegram veya WhatsApp'ta paylaş"
+  m = s.match(/^(.+) yayınlandı — karttan X, Telegram veya WhatsApp'ta paylaş$/);
+  if (m) {
+    return { en: `${m[1]} published — share it from the card on X, Telegram or WhatsApp`, de: `${m[1]} veröffentlicht — teile es über die Karte auf X, Telegram oder WhatsApp`, fr: `${m[1]} publié — partagez-le depuis la carte sur X, Telegram ou WhatsApp`, ar: `${m[1]} نُشر — شاركه من البطاقة على X أو Telegram أو WhatsApp`, hi: `${m[1]} प्रकाशित — कार्ड से X, Telegram या WhatsApp पर साझा करें`, zh: `${m[1]} 已发布 — 可从卡片分享到 X、Telegram 或 WhatsApp` }[lang];
+  }
+  // "Yatırımın geldi: 1 SOL. Varlıklarım ekranında güncel bakiyen görünüyor."
+  m = s.match(/^Yatırımın geldi: (.+?)\. Varlıklarım ekranında güncel bakiyen görünüyor\.$/);
+  if (m) {
+    return { en: `Your deposit arrived: ${m[1]}. Your updated balance is on the Assets screen.`, de: `Deine Einzahlung ist da: ${m[1]}. Das aktualisierte Guthaben siehst du unter Assets.`, fr: `Votre dépôt est arrivé : ${m[1]}. Votre solde à jour est sur l'écran Actifs.`, ar: `وصل إيداعك: ${m[1]}. رصيدك المحدث في شاشة الأصول.`, hi: `आपकी जमा राशि आ गई: ${m[1]}. अपडेटेड बैलेंस संपत्ति स्क्रीन पर है।`, zh: `你的充值已到账：${m[1]}。最新余额在“资产”页面。` }[lang];
+  }
+  // "X · token · takipçi"
+  m = s.match(/^(.+?) · token · takipçi$/);
+  if (m) {
+    return { en: `${m[1]} · token · followers`, de: `${m[1]} · Token · Follower`, fr: `${m[1]} · token · abonnés`, ar: `${m[1]} · رمز · متابعون`, hi: `${m[1]} · टोकन · फ़ॉलोअर`, zh: `${m[1]} · 代币 · 关注者` }[lang];
+  }
+  // "($TIKO) Solana'da gerçek token olarak çıktı. Mint: ..."
+  m = s.match(/^\((\$?[^)]+)\) Solana'da gerçek token olarak çıktı\. Mint: (.+)$/);
+  if (m) {
+    return { en: `(${m[1]}) launched as a real token on Solana. Mint: ${m[2]}`, de: `(${m[1]}) ist als echter Token auf Solana gestartet. Mint: ${m[2]}`, fr: `(${m[1]}) a été lancé comme vrai token sur Solana. Mint : ${m[2]}`, ar: `(${m[1]}) صدر كرمز حقيقي على Solana. Mint: ${m[2]}`, hi: `(${m[1]}) Solana पर असली टोकन के रूप में लॉन्च हुआ। Mint: ${m[2]}`, zh: `(${m[1]}) 已作为真实代币在 Solana 上线。Mint：${m[2]}` }[lang];
+  }
+  // "($TIKO) · Tiko Wallet topluluğunda ..."
+  m = s.match(/^\((\$?[^)]+)\) · Tiko Wallet topluluğunda ?(.*)$/);
+  if (m) {
+    const tail = m[2] ? ` ${m[2]}` : '';
+    return { en: `(${m[1]}) · in the Tiko Wallet community${tail}`, de: `(${m[1]}) · in der Tiko-Wallet-Community${tail}`, fr: `(${m[1]}) · dans la communauté Tiko Wallet${tail}`, ar: `(${m[1]}) · في مجتمع Tiko Wallet${tail}`, hi: `(${m[1]}) · Tiko Wallet समुदाय में${tail}`, zh: `(${m[1]}) · 在 Tiko Wallet 社区${tail}` }[lang];
+  }
+  // "Çok fazla deneme. 30 saniye bekle."
+  m = s.match(/^Çok fazla deneme\. (\d+) saniye bekle\.$/);
+  if (m) {
+    return { en: `Too many attempts. Wait ${m[1]} seconds.`, de: `Zu viele Versuche. Warte ${m[1]} Sekunden.`, fr: `Trop de tentatives. Attendez ${m[1]} secondes.`, ar: `محاولات كثيرة. انتظر ${m[1]} ثانية.`, hi: `बहुत अधिक प्रयास। ${m[1]} सेकंड रुकें।`, zh: `尝试次数过多。请等待 ${m[1]} 秒。` }[lang];
+  }
+  // "Kurtarma kodu kullanıldı — kalan: 2"
+  m = s.match(/^Kurtarma kodu kullanıldı — kalan: (\d+)$/);
+  if (m) {
+    return { en: `Recovery code used — remaining: ${m[1]}`, de: `Wiederherstellungscode verwendet — verbleibend: ${m[1]}`, fr: `Code de récupération utilisé — restants : ${m[1]}`, ar: `استُخدم رمز الاستعادة — المتبقي: ${m[1]}`, hi: `रिकवरी कोड उपयोग हुआ — शेष: ${m[1]}`, zh: `恢复码已使用 — 剩余：${m[1]}` }[lang];
+  }
+  // "Yeni fiyat: 12,5" / "Yeni arz: 1000" / "Yeni değişim %: 2,4"
+  m = s.match(/^Yeni (fiyat|arz|değişim %): (.+)$/);
+  if (m) {
+    const label = { 'fiyat': { en: 'New price', de: 'Neuer Preis', fr: 'Nouveau prix', ar: 'السعر الجديد', hi: 'नई कीमत', zh: '新价格' },
+      'arz': { en: 'New supply', de: 'Neue Menge', fr: 'Nouvelle offre', ar: 'العرض الجديد', hi: 'नई आपूर्ति', zh: '新供应量' },
+      'değişim %': { en: 'New change %', de: 'Neue Veränderung %', fr: 'Nouvelle variation %', ar: 'التغير الجديد %', hi: 'नया बदलाव %', zh: '新涨跌幅' } }[m[1]][lang];
+    return `${label}: ${m[2]}`;
+  }
+  // İşlem sonucu bildirimleri: "Onaylandı: 5x1a…", "Stake gönderildi: 8f2c…"
+  m = s.match(/^(Onaylandı|Geri alındı|Stake gönderildi|Takas gönderildi): (.+)$/);
+  if (m) {
+    const label = { 'Onaylandı': { en: 'Confirmed', de: 'Bestätigt', fr: 'Confirmé', ar: 'تم التأكيد', hi: 'पुष्टि हुई', zh: '已确认' },
+      'Geri alındı': { en: 'Redeemed', de: 'Zurückgeholt', fr: 'Récupéré', ar: 'تم الاسترجاع', hi: 'वापस लिया गया', zh: '已换回' },
+      'Stake gönderildi': { en: 'Stake sent', de: 'Stake gesendet', fr: 'Stake envoyé', ar: 'أُرسل الرهن', hi: 'स्टेक भेजा गया', zh: '质押已发送' },
+      'Takas gönderildi': { en: 'Swap sent', de: 'Swap gesendet', fr: 'Échange envoyé', ar: 'أُرسلت المقايضة', hi: 'स्वैप भेजा गया', zh: '兑换已发送' } }[m[1]][lang];
+    return lang === 'zh' ? `${label}：${m[2]}` : `${label}: ${m[2]}`;
+  }
+  // "TIKO zincirde üretildi · a1b2…c3d4 — karttan paylaşabilirsin"
+  m = s.match(/^(.+?) zincirde üretildi · (.+) — karttan paylaşabilirsin$/);
+  if (m) {
+    return { en: `${m[1]} created on-chain · ${m[2]} — you can share it from the card`, de: `${m[1]} on-chain erstellt · ${m[2]} — teile es über die Karte`, fr: `${m[1]} créé on-chain · ${m[2]} — partagez-le depuis la carte`, ar: `${m[1]} أُنشئ على الشبكة · ${m[2]} — شاركه من البطاقة`, hi: `${m[1]} चेन पर बनाया गया · ${m[2]} — कार्ड से साझा करें`, zh: `${m[1]} 已在链上创建 · ${m[2]} — 可从卡片分享` }[lang];
+  }
   return null;
 }
 
-const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'KBD', 'SAMP']);
+const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'PRE', 'KBD', 'SAMP']);
 const ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
 const originals = new WeakMap();
 let observing = false;
@@ -276,6 +391,8 @@ function buildSwitcher() {
     #tiko-lang-switch .tiko-flag-btn:focus-visible{outline:2px solid #8be5c2;outline-offset:2px}
     @media (max-width:420px){#tiko-lang-switch .tiko-flag{width:26px;height:26px}
       #tiko-lang-switch .tiko-flag-btn{width:28px;height:28px}}
+    /* Dil düğmesi alta sabitlenince içeriğin son satırını kapatmasın */
+    html.tiko-lang-above-nav .view{padding-bottom:58px}
   `;
   document.head.appendChild(style);
 
@@ -355,6 +472,7 @@ export function positionSwitcher() {
   // tarayıcının en alt köşesinde kaybolmaz.
   let right = 14;
   const phone = document.querySelector('.phone');
+  document.documentElement.classList.toggle('tiko-lang-above-nav', !!phone && vw < 1100);
   if (phone) {
     const p = phone.getBoundingClientRect();
     if (p.width > 0 && p.right > 0 && p.right < vw) {

@@ -1,16 +1,18 @@
 /* Tiko Wallet — mobil uygulama arayüzü */
 :root {
   --bg: #050b17;
-  --card: rgba(255, 255, 255, 0.045);
-  --card-strong: #0d1730;
-  --line: rgba(255, 255, 255, 0.09);
-  --txt: #eaf1ff;
-  --muted: #8f9fbd;
+  --card: #0f1a33;
+  --card-strong: #162544;
+  --line: #1f2f4d;
+  --txt: #eaf2ff;
+  --muted: #8fa3c4;
   --mint: #8be5c2;
   --mint-dim: rgba(139, 229, 194, 0.14);
   --up: #4ade80;
-  --down: #f87171;
-  --radius: 22px;
+  --down: #ff6b8a;
+  --radius: 12px;
+  --topbar: rgba(5, 11, 23, 0.96);
+  --topbar-fade: rgba(5, 11, 23, 0);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -49,7 +51,7 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 14px 0 10px;
-  background: linear-gradient(180deg, rgba(5, 11, 23, 0.96) 60%, rgba(5, 11, 23, 0));
+  background: linear-gradient(180deg, var(--topbar) 60%, var(--topbar-fade));
   backdrop-filter: blur(10px);
 }
 .who { display: flex; align-items: center; gap: 10px; padding: 0; text-align: left; }
@@ -62,7 +64,14 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 .who-text { display: grid; line-height: 1.15; }
 .who-text small { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; }
 .who-text strong { font-size: 15px; }
-.top-actions { display: flex; align-items: center; gap: 8px; }
+.top-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.top-actions > * { flex: 0 0 auto; white-space: nowrap; }
+.who { min-width: 0; }
+.who-text { min-width: 0; }
+.who-text strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 430px) {
+  .top-actions .net-pill { display: none; }
+}
 .net-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
   font-size: 11px; color: var(--mint); background: var(--mint-dim); border: 1px solid rgba(139, 229, 194, 0.24);
@@ -73,7 +82,7 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 }
 
 /* -------------------------------- ortak -------------------------------- */
-.view { display: grid; gap: 16px; padding-top: 6px; }
+.view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 6px; min-width: 0; width: 100%; max-width: 100%; overflow: hidden; }
 .screen-head h1 { font-size: 26px; }
 .screen-head p { margin: 4px 0 0; font-size: 13px; }
 .muted { color: var(--muted); }
@@ -90,13 +99,10 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 /* ------------------------------ bakiye kartı ---------------------------- */
 .balance-card {
   position: relative;
-  border-radius: 26px;
-  padding: 18px 18px 16px;
-  background:
-    radial-gradient(420px 200px at 8% 0%, rgba(139, 229, 194, 0.22), transparent 65%),
-    linear-gradient(160deg, #10203d, #0a1224 70%);
-  border: 1px solid rgba(139, 229, 194, 0.16);
-  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42);
+  border-radius: 12px;
+  padding: 16px;
+  background: #0f1a33;
+  border: 1px solid #1f2f4d;
   overflow: hidden;
 }
 .balance-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
@@ -128,9 +134,9 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 .cash-row strong { color: var(--txt); font-size: 13px; }
 
 /* -------------------------------- listeler ------------------------------ */
-.list { display: grid; gap: 8px; }
+.list { display: flex; flex-direction: column; gap: 8px; min-width: 0; width: 100%; max-width: 100%; overflow: hidden; }
 .row {
-  display: flex; align-items: center; gap: 11px; width: 100%; text-align: left;
+  display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; text-align: left; flex-wrap: wrap; overflow: hidden;
   padding: 11px 12px; border-radius: 18px;
   background: var(--card); border: 1px solid var(--line);
 }
@@ -145,14 +151,14 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 .row-side { display: grid; justify-items: end; gap: 1px; }
 .row-side strong { font-size: 14px; }
 .row-side small { font-size: 11px; }
-.mini-btn { padding: 7px 14px; border-radius: 12px; background: var(--mint); color: #04121a; font-size: 12px; font-weight: 700; }
+.mini-btn { padding: 6px 10px; border-radius: 10px; background: var(--mint); color: #04121a; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .toolbar { display: flex; gap: 8px; align-items: center; }
 .search {
   display: flex; align-items: center; gap: 8px; flex: 1;
   padding: 10px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--muted);
 }
 .search input { flex: 1; background: none; border: 0; color: var(--txt); outline: none; font-size: 14px; }
-.chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+.chips { display: flex; gap: 7px; flex-wrap: wrap; padding-bottom: 2px; }
 .chip { padding: 7px 13px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: 12px; color: var(--muted); white-space: nowrap; }
 .chip.on { background: var(--mint-dim); border-color: rgba(139, 229, 194, 0.4); color: var(--mint); font-weight: 600; }
 
@@ -206,6 +212,32 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
 .comment-form { display: flex; gap: 7px; }
 .comment-form input { flex: 1; background: rgba(0, 0, 0, 0.24); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; color: var(--txt); outline: none; }
 .comment-form button { padding: 0 14px; border-radius: 12px; background: var(--mint); color: #04121a; font-weight: 700; font-size: 12px; }
+
+/* ------------------- avatarlar, takip ve paylaşım ------------------- */
+.avatar.has-img { padding: 0; overflow: hidden; background: rgba(255, 255, 255, 0.06); }
+.avatar.has-img img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.avatar.xs { width: 24px; height: 24px; border-radius: 8px; font-size: 10px; }
+.avatar-pick { position: relative; cursor: pointer; border: 0; padding: 0; overflow: visible; }
+.avatar-pick img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+.avatar-pick .avatar-edit { position: absolute; right: -5px; bottom: -5px; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: #04121a; font-size: 10px; display: grid; place-items: center; border: 2px solid #0a1224; }
+.profile-photo-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.profile-photo-row small { flex: 1 1 160px; font-size: 11px; line-height: 1.35; }
+.mini-btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+.follow-mini { padding: 4px 10px; border-radius: 999px; background: var(--mint-dim); border: 1px solid rgba(139, 229, 194, 0.32); color: var(--mint); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.follow-mini.on { background: transparent; color: var(--muted); border-color: var(--line); font-weight: 600; }
+.post-actions { flex-wrap: wrap; align-items: center; }
+.share-group { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.share-label { font-size: 11px; color: var(--muted); }
+.share-btn { padding: 0 2px !important; font-size: 13px; color: var(--muted); line-height: 1; }
+.share-btn:hover { color: var(--mint); }
+.share-row { display: flex; align-items: center; gap: 5px; justify-content: space-between; }
+.share-row .share-title { font-size: 11px; color: var(--muted); }
+.share-row button { padding: 3px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.2; }
+.share-row button:hover { color: var(--mint); border-color: rgba(139, 229, 194, 0.4); }
+.comment-head { display: flex; align-items: center; gap: 7px; }
+.comment-head small { margin-left: auto; }
+.comment p { margin: 3px 0 0; }
+.post:target { border-color: rgba(139, 229, 194, 0.55); box-shadow: 0 0 0 1px rgba(139, 229, 194, 0.25); }
 .token-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .token-card { padding: 12px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 7px; }
 .token-card header { display: flex; align-items: center; gap: 8px; }
@@ -279,4 +311,50 @@ h1, h2, h3 { font-family: "Space Grotesk", "DM Sans", sans-serif; margin: 0; let
   max-width: 340px; padding: 11px 16px; border-radius: 14px;
   background: #101d36; border: 1px solid rgba(139, 229, 194, 0.35); color: var(--txt);
   font-size: 13px; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45); text-align: center;
+}
+
+[data-theme="light"] {
+  --bg: #f4f7fb;
+  --topbar: rgba(244, 247, 251, 0.96);
+  --topbar-fade: rgba(244, 247, 251, 0);
+  --card: rgba(0, 0, 0, 0.04);
+  --card-strong: #ffffff;
+  --line: rgba(0, 0, 0, 0.08);
+  --txt: #0a1428;
+  --muted: #4a5a78;
+  --mint: #2a9d7a;
+  --mint-dim: rgba(42, 157, 122, 0.14);
+  --up: #16a34a;
+  --down: #dc2626;
+}
+
+[data-theme="light"] body {
+  background: #f4f7fb;
+  color: var(--txt);
+}
+
+[data-theme="light"] .phone {
+  background:
+    radial-gradient(680px 360px at 50% -6%, rgba(42, 157, 122, 0.10), transparent 70%),
+    radial-gradient(460px 300px at 92% 10%, rgba(124, 106, 230, 0.08), transparent 70%),
+    var(--bg);
+  border-color: var(--line);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
+}
+
+.row-end { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
+
+
+.market-row { flex-wrap: wrap; }
+.row-end { flex-wrap: nowrap; }
+
+/* ---------------- telefon: dokunma hedefleri ---------------- */
+@media (max-width: 480px) {
+  .share-group { gap: 3px; }
+  .share-btn { min-width: 34px; min-height: 34px; display: inline-grid; place-items: center; font-size: 14px; }
+  .share-label { font-size: 10.5px; }
+  .follow-mini { min-height: 32px; display: inline-grid; place-items: center; padding: 4px 12px; font-size: 11.5px; }
+  .share-row { flex-wrap: wrap; row-gap: 6px; }
+  .share-row button { padding: 7px 11px; font-size: 11.5px; }
+  .comment-head .avatar.xs { width: 26px; height: 26px; }
 }
