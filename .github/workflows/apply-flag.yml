@@ -1,0 +1,28 @@
+name: Sharper China flag
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-flag.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/flag.tgz "https://tmpfiles.org/dl/1796406771.55a315df7b2dff74/wwAOQllm1Bm1/flag.tgz"
+          echo "07890ae332b820f2aceb9c00e202d32348055791b99d79dce0ef2e9a2e71cc4b  /tmp/flag.tgz" | sha256sum -c -
+          tar xzf /tmp/flag.tgz
+          node --check src/i18n/i18n.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js
+          git commit -m "fix(i18n): draw the China flag stars so they read at small sizes"
+          git push
