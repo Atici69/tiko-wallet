@@ -307,8 +307,9 @@ export function positionSwitcher() {
     offset = Math.max(offset, Math.round(vh - b.top) + 12);
   });
   wrap.style.bottom = offset + 'px';
-  // Masaüstünde sayfa ortada bir telefon çerçevesinde durur; seçiciyi o çerçevenin
-  // sağ kenarına hizala, tarayıcının köşesine kaçmasın.
+  // Masaüstünde sayfa ortada dar bir çerçevede durur. Seçici ya çerçevenin sağ
+  // kenarına hizalanır ya da geniş ekranda sağ üstteki boşluğa taşınır; böylece
+  // tarayıcının en alt köşesinde kaybolmaz.
   let right = 14;
   const phone = document.querySelector('.phone');
   if (phone) {
@@ -316,6 +317,12 @@ export function positionSwitcher() {
     if (p.width > 0 && p.right > 0 && p.right < vw) {
       right = Math.max(14, Math.round(vw - p.right) + 12);
     }
+    wrap.style.top = 'auto';
+  } else if (vw >= 1100) {
+    right = 24;
+    wrap.style.top = '24px';
+  } else {
+    wrap.style.top = 'auto';
   }
   wrap.style.right = right + 'px';
 }
