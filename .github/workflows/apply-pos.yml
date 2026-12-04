@@ -1,0 +1,28 @@
+name: Fix switcher overlap
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-pos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/pos.tgz "https://tmpfiles.org/dl/1796404838.f2e3622662f1ad2d/wgAGQUfc61V9/pos.tgz"
+          echo "3f98a837ca81c0d966e8841f2e5e6cf381b425aadf0cce84f18256e0b425c5f0  /tmp/pos.tgz" | sha256sum -c -
+          tar xzf /tmp/pos.tgz
+          node --check src/i18n/i18n.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js
+          git commit -m "fix(i18n): keep language button clear of the fixed bottom nav"
+          git push
