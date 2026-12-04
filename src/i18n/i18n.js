@@ -256,6 +256,11 @@ function translateDynamic(s) {
       'Takas gönderildi': { en: 'Swap sent', de: 'Swap gesendet', fr: 'Échange envoyé', ar: 'أُرسلت المقايضة', hi: 'स्वैप भेजा गया', zh: '兑换已发送' } }[m[1]][lang];
     return lang === 'zh' ? `${label}：${m[2]}` : `${label}: ${m[2]}`;
   }
+  // Toplulukta otomatik paylaşılan token duyurusu
+  m = s.match(/^(.+?) \((\$?[A-Za-z0-9]+)\) tokenını toplulukta yayınladım\. (.+?) arz, ilk fiyat (.+?)\. Destek olmak ister misin\?$/);
+  if (m) {
+    return { en: `${m[1]} (${m[2]}) token published in the community. Supply ${m[3]}, initial price ${m[4]}. Want to support it?`, de: `${m[1]} (${m[2]}) Token in der Community veröffentlicht. Menge ${m[3]}, Startpreis ${m[4]}. Möchtest du unterstützen?`, fr: `${m[1]} (${m[2]}) token publié dans la communauté. Offre ${m[3]}, prix initial ${m[4]}. Envie de soutenir ?`, ar: `${m[1]} (${m[2]}) نُشر الرمز في المجتمع. العرض ${m[3]}، السعر الأولي ${m[4]}. هل تريد الدعم؟`, hi: `${m[1]} (${m[2]}) टोकन समुदाय में प्रकाशित। आपूर्ति ${m[3]}, शुरुआती कीमत ${m[4]}। साथ देना चाहेंगे?`, zh: `${m[1]}（${m[2]}）代币已在社区发布。总量 ${m[3]}，初始价格 ${m[4]}。要不要支持一下？` }[lang];
+  }
   // "TIKO zincirde üretildi · a1b2…c3d4 — karttan paylaşabilirsin"
   m = s.match(/^(.+?) zincirde üretildi · (.+) — karttan paylaşabilirsin$/);
   if (m) {
