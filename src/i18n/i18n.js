@@ -7,6 +7,7 @@ import DICT_D from './dict-d.js';
 import DICT_ZH from './dict-zh.js';
 import DICT_APP from './dict-app.js';
 import DICT_APP2 from './dict-app2.js';
+import DICT_ADMIN from './dict-admin.js';
 
 export const LANGS = [
   { code: 'tr', label: 'Türkçe', dir: 'ltr' },
@@ -18,7 +19,7 @@ export const LANGS = [
   { code: 'zh', label: '中文', dir: 'ltr' }
 ];
 const CODES = LANGS.map((l) => l.code);
-const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D, DICT_APP, DICT_APP2);
+const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D, DICT_APP, DICT_APP2, DICT_ADMIN);
 const STORE_KEY = 'tiko.lang';
 
 function detectLang() {
