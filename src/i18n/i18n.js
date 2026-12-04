@@ -118,6 +118,16 @@ function translateDynamic(s) {
     const u = { en: 'd', de: 'T.', fr: 'j', ar: 'ي', hi: 'दिन', zh: '天' }[lang];
     return `${who} · ${n}${u === 'दिन' || u === '天' ? ' ' : ''}${u}`;
   }
+  m = s.match(/^(\S.*?)\s·\szincirde$/);
+  if (m) {
+    return `${m[1]} · ` + { en: 'on-chain', de: 'on-chain', fr: 'on-chain', ar: 'على الشبكة', hi: 'चेन पर', zh: '链上' }[lang];
+  }
+  m = s.match(/^(\d+)\s*gün$/);
+  if (m) {
+    const n = m[1];
+    const u = { en: 'd', de: 'T.', fr: 'j', ar: 'ي', hi: 'दिन', zh: '天' }[lang];
+    return `${n}${u === 'दिन' || u === '天' ? ' ' : ''}${u}`;
+  }
   m = s.match(/^(\S.*?)\s·\s*tetiklendi$/);
   if (m) {
     return `${m[1]} · ` + { en: 'triggered', de: 'ausgelöst', fr: 'déclenché', ar: 'تم التنشيط', hi: 'ट्रिगर हुआ', zh: '已触发' }[lang];
