@@ -1,0 +1,29 @@
+name: App translations pass 2
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-app2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/app2.tgz "https://tmpfiles.org/dl/1796406632.f2f40e820c9def9d/w8AAQ3lnb3yL/app2.tgz"
+          echo "260995335cfc7ecec33a4d8a1c97aa7529b9e31dc89f4d848e8e297133431004  /tmp/app2.tgz" | sha256sum -c -
+          tar xzf /tmp/app2.tgz
+          node --check src/i18n/i18n.js
+          node --check src/i18n/dict-app.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js src/i18n/dict-app.js
+          git commit -m "feat(i18n): finish the last app strings (join prompt, on-chain label, day counts)"
+          git push
