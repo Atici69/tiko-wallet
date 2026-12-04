@@ -111,6 +111,7 @@ function translateTextNode(node) {
   if (!node || !node.nodeValue || !node.nodeValue.trim()) return;
   const parent = node.parentElement;
   if (!parent || SKIP_TAGS.has(parent.tagName)) return;
+  if (parent.closest && parent.closest('[data-tiko-i18n]')) return;
   if (parent.isContentEditable) return;
   let rec = originals.get(node);
   if (!rec) {
@@ -122,6 +123,7 @@ function translateTextNode(node) {
 }
 
 function translateAttributes(el) {
+  if (el.closest && el.closest('[data-tiko-i18n]')) return;
   let rec = originals.get(el);
   if (!rec) { rec = { attrs: {} }; originals.set(el, rec); }
   if (!rec.attrs) rec.attrs = {};
@@ -135,6 +137,7 @@ function translateAttributes(el) {
 
 function translateTree(root) {
   if (!root || typeof document === 'undefined') return;
+  if (root.nodeType === 1 && root.closest && root.closest('[data-tiko-i18n]')) return;
   if (root.nodeType === 3) { translateTextNode(root); return; }
   if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
   if (root.nodeType === 1) {
@@ -191,46 +194,100 @@ function buildSwitcher() {
   const wrap = document.createElement('div');
   wrap.id = 'tiko-lang-switch';
   wrap.setAttribute('data-tiko-i18n', '1');
-  wrap.setAttribute('role', 'group');
-  wrap.setAttribute('aria-label', 'Language');
   const style = document.createElement('style');
   style.setAttribute('data-tiko-i18n', '1');
   style.textContent = `
-    #tiko-lang-switch{position:fixed;bottom:14px;right:14px;z-index:2147483000;display:flex;gap:6px;
-      padding:6px;border-radius:999px;background:rgba(10,20,40,.86);border:1px solid rgba(255,255,255,.16);
-      backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 20px);overflow-x:auto;
-      direction:ltr;scrollbar-width:none}
-    #tiko-lang-switch::-webkit-scrollbar{display:none}
-    #tiko-lang-switch .tiko-flag-btn{flex:0 0 auto;width:28px;height:28px;padding:0;border-radius:50%;
-      border:0;background:transparent;cursor:pointer;position:relative;border-radius:50%;overflow:hidden;
-      box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:transform .15s ease, box-shadow .15s ease}
+    #tiko-lang-switch{position:fixed;bottom:14px;right:14px;z-index:2147483000;direction:ltr;
+      font-family:"DM Sans",system-ui,sans-serif}
+    #tiko-lang-switch .tiko-lang-toggle{display:flex;align-items:center;gap:6px;padding:5px 9px 5px 5px;
+      border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,20,40,.86);
+      color:#eaf2ff;backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35);cursor:pointer}
+    #tiko-lang-switch .tiko-lang-toggle:hover{border-color:rgba(139,229,194,.55)}
+    #tiko-lang-switch .tiko-lang-toggle:focus-visible{outline:2px solid #8be5c2;outline-offset:2px}
+    #tiko-lang-switch .tiko-flag{display:block;width:28px;height:28px;border-radius:50%;overflow:hidden;
+      box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+    #tiko-lang-switch .tiko-flag svg{display:block;width:100%;height:100%}
+    #tiko-lang-switch .tiko-chevron{font-size:10px;line-height:1;color:#8fa3c4;transition:transform .15s ease}
+    #tiko-lang-switch[data-open="1"] .tiko-chevron{transform:rotate(180deg)}
+    #tiko-lang-switch .tiko-lang-menu{position:absolute;bottom:calc(100% + 8px);right:0;display:flex;
+      flex-direction:column;gap:6px;padding:7px;border-radius:999px;background:rgba(10,20,40,.94);
+      border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);
+      box-shadow:0 10px 28px rgba(0,0,0,.42);max-height:min(60vh,320px);overflow-y:auto}
+    #tiko-lang-switch .tiko-lang-menu[hidden]{display:none}
+    #tiko-lang-switch .tiko-flag-btn{width:30px;height:30px;padding:0;border:0;border-radius:50%;
+      overflow:hidden;background:transparent;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.22);
+      transition:transform .15s ease, box-shadow .15s ease}
     #tiko-lang-switch .tiko-flag-btn svg{display:block;width:100%;height:100%}
-    #tiko-lang-switch .tiko-flag-btn:hover{transform:translateY(-1px)}
-    #tiko-lang-switch .tiko-flag-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #8be5c2, 0 2px 8px rgba(0,0,0,.4)}
+    #tiko-lang-switch .tiko-flag-btn:hover{transform:scale(1.06)}
+    #tiko-lang-switch .tiko-flag-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #8be5c2}
     #tiko-lang-switch .tiko-flag-btn:focus-visible{outline:2px solid #8be5c2;outline-offset:2px}
-    @media (max-width:420px){#tiko-lang-switch .tiko-flag-btn{width:26px;height:26px}}
+    @media (max-width:420px){#tiko-lang-switch .tiko-flag{width:26px;height:26px}
+      #tiko-lang-switch .tiko-flag-btn{width:28px;height:28px}}
   `;
   document.head.appendChild(style);
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'tiko-lang-toggle';
+  toggle.setAttribute('aria-haspopup', 'true');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-label', 'Language');
+  toggle.innerHTML = `<span class="tiko-flag"></span><span class="tiko-chevron" aria-hidden="true">▲</span>`;
+
+  const menu = document.createElement('div');
+  menu.className = 'tiko-lang-menu';
+  menu.setAttribute('role', 'menu');
+  menu.hidden = true;
   LANGS.forEach((l) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tiko-flag-btn';
     b.dataset.lang = l.code;
     b.title = l.label;
+    b.setAttribute('role', 'menuitemradio');
     b.setAttribute('aria-label', l.label);
     b.setAttribute('aria-pressed', String(l.code === lang));
     b.innerHTML = FLAGS[l.code] || '';
-    b.addEventListener('click', () => setLang(l.code));
-    wrap.appendChild(b);
+    b.addEventListener('click', () => { setLang(l.code); closeMenu(); });
+    menu.appendChild(b);
   });
+
+  function closeMenu() {
+    menu.hidden = true;
+    wrap.dataset.open = '0';
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  function openMenu() {
+    menu.hidden = false;
+    wrap.dataset.open = '1';
+    toggle.setAttribute('aria-expanded', 'true');
+  }
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (menu.hidden) openMenu(); else closeMenu();
+  });
+  menu.addEventListener('click', (e) => e.stopPropagation());
+  document.addEventListener('click', () => { if (!menu.hidden) closeMenu(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) { closeMenu(); toggle.focus(); }
+  });
+
+  wrap.appendChild(toggle);
+  wrap.appendChild(menu);
   document.body.appendChild(wrap);
+  syncSwitcher();
 }
 
 function syncSwitcher() {
   if (typeof document === 'undefined') return;
   const wrap = document.getElementById('tiko-lang-switch');
   if (!wrap) return;
-  wrap.querySelectorAll('button[data-lang]').forEach((b) => {
+  const meta = LANGS.find((l) => l.code === lang) || LANGS[0];
+  const flag = wrap.querySelector('.tiko-lang-toggle .tiko-flag');
+  if (flag) flag.innerHTML = FLAGS[lang] || '';
+  const toggle = wrap.querySelector('.tiko-lang-toggle');
+  if (toggle) toggle.setAttribute('aria-label', meta.label);
+  wrap.querySelectorAll('.tiko-flag-btn[data-lang]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
   });
 }
