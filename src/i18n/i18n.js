@@ -318,8 +318,10 @@ export function positionSwitcher() {
       right = Math.max(14, Math.round(vw - p.right) + 12);
     }
     wrap.style.top = 'auto';
+    wrap.style.bottom = offset + 'px';
   } else if (vw >= 1100) {
     right = 24;
+    wrap.style.bottom = 'auto';
     wrap.style.top = '24px';
   } else {
     wrap.style.top = 'auto';
