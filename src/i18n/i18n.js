@@ -4,6 +4,7 @@ import DICT_A from './dict-a.js';
 import DICT_B from './dict-b.js';
 import DICT_C from './dict-c.js';
 import DICT_D from './dict-d.js';
+import DICT_ZH from './dict-zh.js';
 
 export const LANGS = [
   { code: 'tr', label: 'Türkçe', dir: 'ltr' },
@@ -11,7 +12,8 @@ export const LANGS = [
   { code: 'de', label: 'Deutsch', dir: 'ltr' },
   { code: 'fr', label: 'Français', dir: 'ltr' },
   { code: 'ar', label: 'العربية', dir: 'rtl' },
-  { code: 'hi', label: 'हिन्दी', dir: 'ltr' }
+  { code: 'hi', label: 'हिन्दी', dir: 'ltr' },
+  { code: 'zh', label: '中文', dir: 'ltr' }
 ];
 const CODES = LANGS.map((l) => l.code);
 const DICT = Object.assign({}, DICT_A, DICT_B, DICT_C, DICT_D);
@@ -39,6 +41,11 @@ export function t(text) {
   const src = String(text);
   if (lang === 'tr') return src;
   const key = src.trim();
+  if (lang === 'zh' && DICT_ZH[key]) {
+    const lead = src.match(/^\s*/)[0];
+    const trail = src.match(/\s*$/)[0];
+    return lead + DICT_ZH[key] + trail;
+  }
   const entry = DICT[key];
   if (entry && entry[lang]) {
     const lead = src.match(/^\s*/)[0];
@@ -56,12 +63,12 @@ export function t(text) {
 
 // Zaman ve sayı kalıpları (dinamik metinler)
 const TIME_UNITS = {
-  dk: { en: 'min', de: 'Min.', fr: 'min', ar: 'د', hi: 'मि' },
-  sa: { en: 'h', de: 'Std.', fr: 'h', ar: 'س', hi: 'घं' },
-  gün: { en: 'd', de: 'T.', fr: 'j', ar: 'ي', hi: 'दिन' },
-  hafta: { en: 'w', de: 'Wo.', fr: 'sem.', ar: 'أسبوع', hi: 'सप्ताह' },
-  ay: { en: 'mo', de: 'Mon.', fr: 'mois', ar: 'شهر', hi: 'माह' },
-  yıl: { en: 'y', de: 'J.', fr: 'an', ar: 'سنة', hi: 'वर्ष' }
+  dk: { en: 'min', de: 'Min.', fr: 'min', ar: 'د', hi: 'मि', zh: '分钟' },
+  sa: { en: 'h', de: 'Std.', fr: 'h', ar: 'س', hi: 'घं', zh: '小时' },
+  gün: { en: 'd', de: 'T.', fr: 'j', ar: 'ي', hi: 'दिन', zh: '天' },
+  hafta: { en: 'w', de: 'Wo.', fr: 'sem.', ar: 'أسبوع', hi: 'सप्ताह', zh: '周' },
+  ay: { en: 'mo', de: 'Mon.', fr: 'mois', ar: 'شهر', hi: 'माह', zh: '个月' },
+  yıl: { en: 'y', de: 'J.', fr: 'an', ar: 'سنة', hi: 'वर्ष', zh: '年' }
 };
 const AGO = { en: 'ago', de: '', fr: '', ar: '', hi: 'पहले' };
 const AGO_PREFIX = { fr: 'il y a', de: 'vor', ar: 'قبل', en: null, hi: null };
@@ -71,6 +78,7 @@ function translateDynamic(s) {
   let m = s.match(/^(\d[\d.,]*)\s*(dk|sa|gün|hafta|ay|yıl)\s*önce$/);
   if (m) {
     const n = m[1], u = TIME_UNITS[m[2]][lang];
+    if (lang === 'zh') return `${n}${u}前`;
     const pre = AGO_PREFIX[lang];
     if (pre) return `${pre} ${n} ${u}`;
     return `${n} ${u} ${AGO[lang]}`;
@@ -80,6 +88,7 @@ function translateDynamic(s) {
     const n = m[1];
     if (lang === 'ar') return `${n} كلمة`;
     if (lang === 'hi') return `${n} शब्द`;
+    if (lang === 'zh') return `${n} 个单词`;
     if (lang === 'de') return `${n} Wörter`;
     if (lang === 'fr') return `${n} mots`;
     return `${n} words`;
@@ -87,12 +96,12 @@ function translateDynamic(s) {
   m = s.match(/^(\d[\d.,]*)\s*saniye$/);
   if (m) {
     const n = m[1];
-    return { en: `${n} seconds`, de: `${n} Sekunden`, fr: `${n} secondes`, ar: `${n} ثانية`, hi: `${n} सेकंड` }[lang];
+    return { en: `${n} seconds`, de: `${n} Sekunden`, fr: `${n} secondes`, ar: `${n} ثانية`, hi: `${n} सेकंड`, zh: `${n} 秒` }[lang];
   }
   m = s.match(/^(\d[\d.,]*)\s*kelime\s*kaldı$/);
   if (m) {
     const n = m[1];
-    return { en: `${n} words left`, de: `${n} Wörter übrig`, fr: `${n} mots restants`, ar: `بقي ${n} كلمة`, hi: `${n} शब्द शेष` }[lang];
+    return { en: `${n} words left`, de: `${n} Wörter übrig`, fr: `${n} mots restants`, ar: `بقي ${n} كلمة`, hi: `${n} शब्द शेष`, zh: `还剩 ${n} 个单词` }[lang];
   }
   return null;
 }
@@ -185,6 +194,7 @@ const FLAGS = {
   de: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#000"/><rect y="8" width="24" height="8" fill="#DD0000"/><rect y="16" width="24" height="8" fill="#FFCE00"/></svg>`,
   fr: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#002395"/><rect x="16" width="8" height="24" fill="#ED2939"/></svg>`,
   ar: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#006C35"/><rect x="4" y="10" width="16" height="2.1" fill="#fff"/><rect x="4" y="14" width="11" height="1.6" fill="#fff"/></svg>`,
+  zh: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#DE2910"/><path d="M4.6 4.1l1.02 3.14-2.67-1.94h3.3L3.58 7.24z" fill="#FFDE00"/><path d="M8.1 2.6l.42 1.28-1.09-.79h1.35L7.69 3.88z" fill="#FFDE00"/><path d="M9.4 5.1l.42 1.28-1.09-.79h1.35L8.99 6.38z" fill="#FFDE00"/><path d="M9.4 8.2l.42 1.28-1.09-.79h1.35L8.99 9.48z" fill="#FFDE00"/><path d="M8.1 10.6l.42 1.28-1.09-.79h1.35L7.69 11.88z" fill="#FFDE00"/></svg>`,
   hi: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="24" height="8" fill="#FF9933"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#000080" stroke-width="1.1"/><circle cx="12" cy="12" r="0.9" fill="#000080"/></svg>`
 };
 
