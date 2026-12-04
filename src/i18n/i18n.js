@@ -302,11 +302,22 @@ export function positionSwitcher() {
     if (cs.position !== 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
     const b = el.getBoundingClientRect();
     if (b.height < 34 || b.height > 180) return;
-    if (b.width < vw * 0.5) return;
-    if (b.bottom < vh - 6) return;
+    if (b.width < 120) return;            // küçük yüzen düğmeleri sayma
+    if (b.bottom < vh - 6) return;        // sadece alta yapışık çubuklar
     offset = Math.max(offset, Math.round(vh - b.top) + 12);
   });
   wrap.style.bottom = offset + 'px';
+  // Masaüstünde sayfa ortada bir telefon çerçevesinde durur; seçiciyi o çerçevenin
+  // sağ kenarına hizala, tarayıcının köşesine kaçmasın.
+  let right = 14;
+  const phone = document.querySelector('.phone');
+  if (phone) {
+    const p = phone.getBoundingClientRect();
+    if (p.width > 0 && p.right > 0 && p.right < vw) {
+      right = Math.max(14, Math.round(vw - p.right) + 12);
+    }
+  }
+  wrap.style.right = right + 'px';
 }
 
 function syncSwitcher() {
