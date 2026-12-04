@@ -288,10 +288,32 @@ function buildSwitcher() {
   syncSwitcher();
 }
 
+// Alt menü çubuğu gibi alta sabitlenmiş bir çubuk varsa seçiciyi onun üstüne taşır.
+export function positionSwitcher() {
+  if (typeof document === 'undefined') return;
+  const wrap = document.getElementById('tiko-lang-switch');
+  if (!wrap) return;
+  const vh = window.innerHeight || 0;
+  const vw = window.innerWidth || 0;
+  let offset = 14;
+  document.querySelectorAll('body *').forEach((el) => {
+    if (el.closest('#tiko-lang-switch')) return;
+    const cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
+    const b = el.getBoundingClientRect();
+    if (b.height < 34 || b.height > 180) return;
+    if (b.width < vw * 0.5) return;
+    if (b.bottom < vh - 6) return;
+    offset = Math.max(offset, Math.round(vh - b.top) + 12);
+  });
+  wrap.style.bottom = offset + 'px';
+}
+
 function syncSwitcher() {
   if (typeof document === 'undefined') return;
   const wrap = document.getElementById('tiko-lang-switch');
   if (!wrap) return;
+  positionSwitcher();
   const meta = LANGS.find((l) => l.code === lang) || LANGS[0];
   const flag = wrap.querySelector('.tiko-lang-toggle .tiko-flag');
   if (flag) flag.innerHTML = FLAGS[lang] || '';
@@ -311,6 +333,13 @@ export function startI18n() {
   translateTree(document.body);
   applyTitle();
   buildSwitcher();
+  positionSwitcher();
+  setTimeout(positionSwitcher, 500);
+  setTimeout(positionSwitcher, 1500);
+  if (typeof window !== 'undefined') {
+    window.addEventListener('resize', positionSwitcher);
+    window.addEventListener('orientationchange', () => setTimeout(positionSwitcher, 250));
+  }
   const mo = new MutationObserver((records) => {
     for (const r of records) {
       if (r.type === 'childList') {
