@@ -1,0 +1,28 @@
+name: Desktop switcher top-right fix
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-desk3.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/desk4.tgz "https://tmpfiles.org/dl/1796405737.79f100b69832a08c/wiAuQ0fTsImN/desk4.tgz"
+          echo "121c1a851566bc85b135acb623b36523aaab4738f3c6d0e0c4f5dd7c2487e8e4  /tmp/desk4.tgz" | sha256sum -c -
+          tar xzf /tmp/desk4.tgz
+          node --check src/i18n/i18n.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js
+          git commit -m "fix(i18n): stop the docked switcher from stretching across the page"
+          git push
