@@ -12,7 +12,7 @@ jobs:
           set -e
           base=https://tiko-wallet-abkect.freebuff.site
           mkdir -p src/i18n src/styles
-          for f in src/i18n/i18n.js src/i18n/dict-admin.js src/i18n/dict-app2.js src/styles/app.css app.html admin.html; do
+          for f in src/i18n/i18n.js src/i18n/dict-admin.js src/i18n/dict-app2.js src/styles/app.css app.html; do
             curl -fsSL "$base/$f?cb=$RANDOM" -o "$f"
             echo "$f $(wc -c < "$f") bytes"
           done
@@ -20,7 +20,8 @@ jobs:
           grep -q "Doğrula ve etkinleştir" src/i18n/dict-admin.js
           grep -q "var(--sheet-bg)" src/styles/app.css
           grep -q "app.css?v=13" app.html
-          grep -q "src/i18n/i18n.js" admin.html
+          curl -fsSL "$base/admin?cb=$RANDOM" -o /tmp/admin.html
+          grep -q "src/i18n/i18n.js" /tmp/admin.html
       - name: Commit
         run: |
           git config user.name "tiko-bot"
