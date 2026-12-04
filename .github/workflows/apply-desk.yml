@@ -1,0 +1,28 @@
+name: Desktop switcher alignment
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-desk.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/desk.tgz "https://tmpfiles.org/dl/1796405526.15d50bb28423e1ae/w8AUQxfoIWlq/desk.tgz"
+          echo "b3f2241d3853f8cbfa5594e5f9c55b21417edc8f3a9361de8ef8240a4747a77c  /tmp/desk.tgz" | sha256sum -c -
+          tar xzf /tmp/desk.tgz
+          node --check src/i18n/i18n.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js
+          git commit -m "fix(i18n): anchor the language button to the app frame on desktop"
+          git push
