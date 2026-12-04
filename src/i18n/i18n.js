@@ -173,8 +173,17 @@ export function setLang(code, { persist = true } = {}) {
   applyDirection();
   if (typeof document !== 'undefined' && document.body) translateTree(document.body);
   applyTitle();
-  syncSelect();
+  syncSwitcher();
 }
+
+const FLAGS = {
+  tr: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#E30A17"/><circle cx="9.4" cy="12" r="5.1" fill="#fff"/><circle cx="10.9" cy="12" r="4.1" fill="#E30A17"/><path d="M16.3 9.4l.93 2.44 2.6.1-2.06 1.66.73 2.5-2.2-1.45-2.2 1.45.73-2.5-2.06-1.66 2.6-.1z" fill="#fff"/></svg>`,
+  en: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#012169"/><path d="M0 0l24 24M24 0L0 24" stroke="#fff" stroke-width="4.8"/><path d="M0 0l24 24M24 0L0 24" stroke="#C8102E" stroke-width="2"/><path d="M12 0v24M0 12h24" stroke="#fff" stroke-width="7"/><path d="M12 0v24M0 12h24" stroke="#C8102E" stroke-width="4"/></svg>`,
+  de: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#000"/><rect y="8" width="24" height="8" fill="#DD0000"/><rect y="16" width="24" height="8" fill="#FFCE00"/></svg>`,
+  fr: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="8" height="24" fill="#002395"/><rect x="16" width="8" height="24" fill="#ED2939"/></svg>`,
+  ar: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#006C35"/><rect x="4" y="10" width="16" height="2.1" fill="#fff"/><rect x="4" y="14" width="11" height="1.6" fill="#fff"/></svg>`,
+  hi: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><rect width="24" height="8" fill="#FF9933"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#000080" stroke-width="1.1"/><circle cx="12" cy="12" r="0.9" fill="#000080"/></svg>`
+};
 
 function buildSwitcher() {
   if (typeof document === 'undefined') return;
@@ -182,35 +191,48 @@ function buildSwitcher() {
   const wrap = document.createElement('div');
   wrap.id = 'tiko-lang-switch';
   wrap.setAttribute('data-tiko-i18n', '1');
-  wrap.innerHTML = `
-    <label class="tiko-lang-label" for="tiko-lang-select" aria-label="Language">
-      <span aria-hidden="true">🌐</span>
-      <select id="tiko-lang-select" aria-label="Language">
-        ${LANGS.map((l) => `<option value="${l.code}"${l.code === lang ? ' selected' : ''}>${l.label}</option>`).join('')}
-      </select>
-    </label>`;
+  wrap.setAttribute('role', 'group');
+  wrap.setAttribute('aria-label', 'Language');
   const style = document.createElement('style');
   style.setAttribute('data-tiko-i18n', '1');
   style.textContent = `
-    #tiko-lang-switch{position:fixed;bottom:14px;right:14px;z-index:2147483000;font-family:"DM Sans",system-ui,sans-serif}
-    #tiko-lang-switch .tiko-lang-label{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;
-      background:rgba(10,20,40,.86);border:1px solid rgba(255,255,255,.16);color:#eaf2ff;backdrop-filter:blur(10px);
-      box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:12px;cursor:pointer}
-    #tiko-lang-switch select{background:transparent;border:0;color:#eaf2ff;font:inherit;outline:none;cursor:pointer;max-width:110px}
-    #tiko-lang-switch select option{background:#0f1a33;color:#eaf2ff}
-    html.rtl body{direction:rtl}
-    html.rtl .tiko-lang-label{direction:ltr}
-    [dir="rtl"] .phone{direction:rtl}
+    #tiko-lang-switch{position:fixed;bottom:14px;right:14px;z-index:2147483000;display:flex;gap:6px;
+      padding:6px;border-radius:999px;background:rgba(10,20,40,.86);border:1px solid rgba(255,255,255,.16);
+      backdrop-filter:blur(10px);box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:calc(100vw - 20px);overflow-x:auto;
+      direction:ltr;scrollbar-width:none}
+    #tiko-lang-switch::-webkit-scrollbar{display:none}
+    #tiko-lang-switch .tiko-flag-btn{flex:0 0 auto;width:28px;height:28px;padding:0;border-radius:50%;
+      border:0;background:transparent;cursor:pointer;position:relative;border-radius:50%;overflow:hidden;
+      box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:transform .15s ease, box-shadow .15s ease}
+    #tiko-lang-switch .tiko-flag-btn svg{display:block;width:100%;height:100%}
+    #tiko-lang-switch .tiko-flag-btn:hover{transform:translateY(-1px)}
+    #tiko-lang-switch .tiko-flag-btn[aria-pressed="true"]{box-shadow:0 0 0 2px #8be5c2, 0 2px 8px rgba(0,0,0,.4)}
+    #tiko-lang-switch .tiko-flag-btn:focus-visible{outline:2px solid #8be5c2;outline-offset:2px}
+    @media (max-width:420px){#tiko-lang-switch .tiko-flag-btn{width:26px;height:26px}}
   `;
   document.head.appendChild(style);
+  LANGS.forEach((l) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tiko-flag-btn';
+    b.dataset.lang = l.code;
+    b.title = l.label;
+    b.setAttribute('aria-label', l.label);
+    b.setAttribute('aria-pressed', String(l.code === lang));
+    b.innerHTML = FLAGS[l.code] || '';
+    b.addEventListener('click', () => setLang(l.code));
+    wrap.appendChild(b);
+  });
   document.body.appendChild(wrap);
-  wrap.querySelector('select').addEventListener('change', (e) => setLang(e.target.value));
 }
 
-function syncSelect() {
+function syncSwitcher() {
   if (typeof document === 'undefined') return;
-  const sel = document.getElementById('tiko-lang-select');
-  if (sel && sel.value !== lang) sel.value = lang;
+  const wrap = document.getElementById('tiko-lang-switch');
+  if (!wrap) return;
+  wrap.querySelectorAll('button[data-lang]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  });
 }
 
 let startTimer = null;
