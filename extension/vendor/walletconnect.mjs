@@ -1,1 +1,1 @@
-2c431c2260e39c32c3d2d3dd159d23c63503e5ac
+$(cat /tmp/walletconnect_decoded.mjs)
