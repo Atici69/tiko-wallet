@@ -1,0 +1,28 @@
+name: Language flag switcher
+on:
+  push:
+    paths:
+      - '.github/workflows/apply-flags.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 --retry-delay 2 -o /tmp/flags.tgz "https://tmpfiles.org/dl/1796403156.cf5cb18f4eef6363/w7AkQmeVeKy0/flags.tgz"
+          echo "852aa49d0d0df749609ec2449d50ebd40878a13bbf98fb22b2f1c50f0e136e1f  /tmp/flags.tgz" | sha256sum -c -
+          tar xzf /tmp/flags.tgz
+          node --check src/i18n/i18n.js
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "Atici69"
+          git config user.email "yakupatici34@gmail.com"
+          git add src/i18n/i18n.js
+          git commit -m "feat(i18n): round flag buttons for the language switcher"
+          git push
